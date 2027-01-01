@@ -2,6 +2,10 @@
 
 You are carrying orders from Babylon after Alexander's death. Five other cities can pledge support. Bring four seals home by autumn 322 BCE. The escort starts with 11 grain and 2 silver. The council accepts a return on the last season.
 
+## Arriving from The Polis
+
+The original start and version 1 saves retain 11 grain, 2 silver and no scouts. If you dispatch a levy from [The Polis](polis.md), its grain is added once to those 11. Each recruit saves one grain on one of the first marches, including winter and desert routes. The forecast includes that discount. The town balance remains visible in both views. Restarting the campaign also starts a fresh town.
+
 ## The roads
 
 | ID | City | Connected cities | First gift in grain / silver |
@@ -39,7 +43,7 @@ Version 1 stores only a scenario ID, a version and the ordered decisions. For ex
 {"scenario":"DIA-001","version":1,"orders":[1,2]}
 ```
 
-The browser slot is `diadochi.partition.v1`. A write checks the slot against the last browser save loaded or written by this tab. If another campaign is present, choose whether to load it or explicitly replace it. Browsers with Web Locks serialize simultaneous saves. Other browsers check the slot immediately before writing. Browser storage may depend on the file URL and profile. Copy the code to move between devices or when storage is blocked. Reloading the page starts a new campaign until you explicitly load a save. The code is editable and makes no authenticity claim. Restoration validates the schema and replays all orders through Blood before replacing active orders.
+The browser slot is `diadochi.partition.v1`. A write checks the slot against the last browser save loaded or written by this tab. If another campaign is present, choose whether to load it or explicitly replace it. Web Locks serialize simultaneous saves. Browsers without Web Locks use an exclusive IndexedDB transaction for the same check and write. If neither is available, copy the portable code. Browser storage may depend on the file URL and profile. Copy the code to move between devices or when storage is blocked. Reloading the page starts a new campaign until you explicitly load a save. The code is editable and makes no authenticity claim. Restoration validates the schema and replays all orders through Blood before replacing active orders.
 
 Each order uses bits 0–2 for the city ID and bit 3 for a purchase. The first order occupies the low nibble of the book. The ABI is `partition_replay(count: i32, book: i32) -> i32`. Six orders use at most 24 bits. The existing Nile export remains independent. Rejections are −1 for count or padding, −2 for destination, −3 for unavailable roads, −4 for funds and −5 for orders after an ending.
 

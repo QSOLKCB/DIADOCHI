@@ -1,4 +1,4 @@
-DIADOCHI · The Partition and The Nile Crossing | QSOL-IMC
+DIADOCHI · The Polis, The Partition and The Nile Crossing | QSOL-IMC
 Experimental adaptation. See docs/sources.json for immutable revisions.
 web/navigation.mjs is the unmodified VANILLAJS navigation module, renamed.
 web/field.mjs extracts the 2DLab route and flow functions with the terrain dependency removed.

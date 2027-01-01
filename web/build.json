@@ -14,8 +14,8 @@
     "cdylib"
   ],
   "sha256": {
-    "blood/main.blood": "a2113ee45a1760aaf16d84164a630bef7b33fcfe2d0712ff56750f80016523d4",
-    "blood/package.blood": "59ba79944780420e5a1ab6b07e02f5874397448593fc19bfd991cf9a0bf04b1b",
-    "web/nile.wasm": "9a5816b02ac4ee8645d6d29ca63eb24b159801d56b7505f1043cc6a233dea033"
+    "blood/main.blood": "c824fad591a40b33fd4524819174e4abe34d0935e5f35114d9776b06e1b306e5",
+    "blood/package.blood": "0fd16ae667feb42e5158b64f618622e4ed24b8071742c5c36a7cdee5f3c2a09f",
+    "web/nile.wasm": "b83c3826bee2c8332724255575e6572f799e5c2721827be6a4e8cb69f241393f"
   }
 }
