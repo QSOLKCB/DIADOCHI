@@ -1,0 +1,106 @@
+{
+  "project": "QSOLKCB/DIADOCHI",
+  "base": "0369730cf4f35954be5346e2c6e3e64207b639d1",
+  "sources": [
+    {
+      "repository": "QSOLKCB/blood-labs",
+      "ref": "main",
+      "commit": "92feff1aaf314dbdab47e550ecc900a38c24f63c",
+      "rootLicense": "Apache-2.0",
+      "path": "bounded.py",
+      "use": "Tooling included",
+      "proposal": "Adapted for fixed Blood commands, bounded output and process-group cleanup. DIADOCHI has its own replay interface and does not load the benchmark.",
+      "source": "https://github.com/QSOLKCB/blood-labs/blob/92feff1aaf314dbdab47e550ecc900a38c24f63c/bounded.py"
+    },
+    {
+      "repository": "QSOLKCB/2DLab",
+      "ref": "v2.0.0",
+      "commit": "c68456334978c852c52258d2df84bbd3499beb19",
+      "rootLicense": "Apache-2.0",
+      "path": "src/field-paths.mjs",
+      "use": "Routing included",
+      "proposal": "Adapt the flow-field search for independent convoy distance checks. Consider terrain editing and directional sprite authoring later.",
+      "source": "https://github.com/QSOLKCB/2DLab/blob/c68456334978c852c52258d2df84bbd3499beb19/src/field-paths.mjs"
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "ref": "v4.0.0",
+      "commit": "5cbb36099015dbc24bd08876a1548447e7d650a3",
+      "rootLicense": "Apache-2.0",
+      "path": "modules/navigation/index.js",
+      "use": "Routing included",
+      "proposal": "A* finds each crossing route. 2DLab checks distance before the route is compared with Blood.",
+      "source": "https://github.com/QSOLKCB/VANILLAJS/blob/5cbb36099015dbc24bd08876a1548447e7d650a3/modules/navigation/index.js"
+    },
+    {
+      "repository": "QSOLKCB/Level-Edit",
+      "ref": "v2.0.0",
+      "commit": "e1b2ed6e285d60e750d6f644948851c39df47776",
+      "rootLicense": "Apache-2.0",
+      "path": "WORLD.md",
+      "use": "Design reference",
+      "proposal": "Give a campaign visit a stable ID. Let the player rewind one choice and compare the first diverging outcome. Avoid importing existing game levels.",
+      "source": "https://github.com/QSOLKCB/Level-Edit/blob/e1b2ed6e285d60e750d6f644948851c39df47776/WORLD.md"
+    },
+    {
+      "repository": "QSOLKCB/Demolab",
+      "ref": "v2.0.1",
+      "commit": "c7db817bc27b9d4e8434c5ff74847778ab21e912",
+      "rootLicense": "Apache-2.0",
+      "path": "docs/CARTRIDGE.md",
+      "use": "Authoring candidate",
+      "proposal": "Prepare an original soundbank for muster, river warning and arrival. Drive cues from committed events only. Measure decoded memory as well as download size.",
+      "source": "https://github.com/QSOLKCB/Demolab/blob/c7db817bc27b9d4e8434c5ff74847778ab21e912/docs/CARTRIDGE.md"
+    },
+    {
+      "repository": "QSOLKCB/3DLab",
+      "ref": "v2.0.0",
+      "commit": "b4d36108ecdd020bf985d882b47abc6d28d0f73d",
+      "rootLicense": "Apache-2.0",
+      "path": "docs/REFINERY.md",
+      "use": "Authoring candidate",
+      "proposal": "Test river banks, terrain seams and distance shading on one siege map. Keep the authoritative passability grid independent of the rendering mesh.",
+      "source": "https://github.com/QSOLKCB/3DLab/blob/b4d36108ecdd020bf985d882b47abc6d28d0f73d/docs/REFINERY.md"
+    },
+    {
+      "repository": "QSOLKCB/GameTricks",
+      "ref": "v1.0.0",
+      "commit": "4f2cb8705929e9fa1681a0df31b4f0317bd52784",
+      "rootLicense": "Apache-2.0",
+      "path": "tools/port.js",
+      "use": "Rendering candidate",
+      "proposal": "Evaluate distant trees and shadows only after profiling a crowded battlefield. The portable examples include shadows. Forest impostors need their own adaptation.",
+      "source": "https://github.com/QSOLKCB/GameTricks/blob/4f2cb8705929e9fa1681a0df31b4f0317bd52784/tools/port.js"
+    },
+    {
+      "repository": "QSOLKCB/WEAPON-MODEL-FOUNDRY",
+      "ref": "v2.0.0",
+      "commit": "26cd60fa79ad98a9b0575c8086210de5db332789",
+      "rootLicense": "Apache-2.0",
+      "path": "README.md",
+      "use": "Authoring candidate",
+      "proposal": "Borrow the comparison workflow for near and distant detail. Create original, separately researched shields and standards.",
+      "source": "https://github.com/QSOLKCB/WEAPON-MODEL-FOUNDRY/blob/26cd60fa79ad98a9b0575c8086210de5db332789/README.md"
+    },
+    {
+      "repository": "QSOLKCB/RailShooterLab",
+      "ref": "v2.0.0",
+      "commit": "226963f2c6d3226a65ed405ff7b77056a9965513",
+      "rootLicense": "Apache-2.0",
+      "path": "README.md",
+      "use": "Design reference",
+      "proposal": "Compare two battle replays at the first differing order or casualty. Keep simulation independent of review speed.",
+      "source": "https://github.com/QSOLKCB/RailShooterLab/blob/226963f2c6d3226a65ed405ff7b77056a9965513/README.md"
+    },
+    {
+      "repository": "QSOLKCB/Outruin3D",
+      "ref": "v2.0.0",
+      "commit": "9764dfc9c898e9b78ddd1e5baf7e44ebfa9d4198",
+      "rootLicense": "Apache-2.0",
+      "path": "README.md",
+      "use": "Design reference",
+      "proposal": "Overlay a previous march as a route ghost. Use route and scenario identity to prevent invalid comparisons.",
+      "source": "https://github.com/QSOLKCB/Outruin3D/blob/9764dfc9c898e9b78ddd1e5baf7e44ebfa9d4198/README.md"
+    }
+  ]
+}

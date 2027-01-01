@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+<title id="title">DIADOCHI — The Inheritance</title>
+<desc id="desc">A gilded sunburst above the title. Galleys sail past a riverside citadel at sunset.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" x2="0" y2="1">
+    <stop stop-color="#18444c"/><stop offset=".4" stop-color="#c57844"/><stop offset=".65" stop-color="#ffd384"/>
+  </linearGradient>
+  <linearGradient id="shade">
+    <stop stop-color="#081b23"/><stop offset=".37" stop-color="#0d2930"/><stop offset=".68" stop-color="#0e262e" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" x2="0" y2="1"><stop stop-color="#4d7a74"/><stop offset="1" stop-color="#0b2730"/></linearGradient>
+  <pattern id="waves" width="146" height="19" patternUnits="userSpaceOnUse" patternTransform="skewX(25)">
+    <path d="M4 5H62M84 5H94M44 14H90M110 14H140" stroke="#eec578" stroke-opacity=".45"/>
+  </pattern>
+  <g id="ship">
+    <path d="M-93-31Q-78 5 73-16L87-38L83-12L95-8L75 2H-55Q-86 0-93-31Z" fill="#091e25"/>
+    <path d="M-82-17Q-29 0 80-14M-65-9L-49 8M-49-8L-33 9M-33-7L-17 10M-17-7L-1 10M-1-7L15 10M15-7L31 10M31-8L47 9M47-9L63 8" fill="none" stroke="#bf874a" stroke-width="2"/>
+    <path d="M0-11V-114M-57-98L55-89M-81-20L-48-98M70-15L43-90" stroke="#17292b" stroke-width="3" fill="none"/>
+    <path d="M-50-96L45-88Q22-57 44-27Q-4-40-51-28Q-72-64-50-96" fill="#f7db9b"/>
+    <path d="M-50-96Q-57-60-35-34L-51-28Q-72-64-50-96M45-88Q22-57 44-27L27-32Q11-63 45-88" fill="#c98546"/>
+    <path d="M1-114L-44-109L0-102M-9-84L6-63L-9-42L-24-63Z" fill="#a3482e"/>
+    <path d="M-63 6H75M-32 12H53" stroke="#122e35" stroke-width="3"/>
+  </g>
+  <path id="ray" d="M0-39L3-11L0-8L-3-11ZM-11-25L-2-11L-7-9Z"/>
+  <g id="quarter"><use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(45)"/></g>
+  <g id="tower"><path d="M-18 1V-46H-22V-61H-15V-55H-9V-61H-3V-55H3V-61H9V-55H15V-61H22V-46H18V1Z" fill="#172f32"/><path d="M-18-46H-9V0H-18M-22-54H-7V-48H-22" fill="#925236"/><path d="M0-35V-24" stroke="#f4c174" stroke-width="3"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1200V300H0Z"/>
+<circle cx="881" cy="129" r="86" fill="#ffd683" opacity=".21"/><circle cx="881" cy="129" r="70" fill="#ffdf91"/>
+<path d="M400 133L598 57L746 146L815 122L915 176L1105 75L1200 128V213H400Z" fill="#8c533c"/>
+<path d="M490 150L680 101L818 179L908 160L1090 103L1200 147V211H490Z" fill="#633f35"/>
+<path d="M600 149L743 173L827 191L993 185L1158 157L1200 147V216H600Z" fill="#294445"/>
+<path d="M0 201H1200V300H0Z" fill="url(#water)"/>
+<path d="M0 201H1200V300H0Z" fill="url(#waves)"/>
+<path d="M826 204H927L834 209H951L860 215H914L841 220H930L847 226H912L815 233H925L851 239H901L866 249" fill="#efb36a"/>
+<path d="M928 199L1018 172L1101 149L1200 156V219L1097 211L1058 204Z" fill="#0e252d"/>
+<path d="M1002 182V147H1050V130H1160V105H1200V181Z" fill="#193236"/>
+<use xlink:href="#tower" x="1012" y="184"/><use xlink:href="#tower" x="1063" y="158"/>
+<use xlink:href="#tower" transform="translate(1118 164) scale(1.45)"/><use xlink:href="#tower" x="1170" y="147"/>
+<path d="M1118 84V32" stroke="#0b2226" stroke-width="3"/><path d="M1118 32L1170 41L1118 48" fill="#ad452a"/>
+<use xlink:href="#ship" transform="translate(692 218) scale(.47)"/>
+<use xlink:href="#ship" transform="translate(994 253) scale(.76)"/>
+<use xlink:href="#ship" transform="translate(801 250) scale(1.22)"/>
+<path d="M0 0H1200V300H0Z" fill="url(#shade)"/>
+<g fill="#eec27a" transform="translate(326 79)">
+  <circle r="6"/><use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/><use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+</g>
+<g text-anchor="middle">
+  <text x="331" y="190" font-family="Georgia,serif" font-size="80" letter-spacing="10" fill="#fff1cf">DIADOCHI</text>
+  <text x="329" y="233" font-family="Verdana,sans-serif" font-size="16" letter-spacing="6" fill="#edc37f">THE INHERITANCE</text>
+</g>
+<path d="M92 79H271M381 79H560M86 227H175M477 227H566" stroke="#e8bf78" opacity=".65"/>
+<rect x="10" y="10" width="1180" height="280" fill="none" stroke="#ebc37e"/>
+<rect x="15" y="15" width="1170" height="270" fill="none" stroke="#ebc37e" opacity=".4"/>
+</svg>
