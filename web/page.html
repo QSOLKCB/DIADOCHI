@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIADOCHI · The Nile Crossing</title>
+<title>DIADOCHI · The Partition</title>
 <style><!--STYLE--></style>
 </head>
 <body>
+<!--SYMBOLS-->
 <header><div class="wrap bar">
   <div class="brand"><svg viewBox="-32 -32 64 64" width="38" height="38" aria-hidden="true">
     <g fill="currentColor"><path id="star" d="M0-32L3-10L0-7L-3-10ZM-8-19L-1-9L-5-8Z"/>
@@ -14,9 +15,42 @@
     <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
     <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
   </svg>DIADOCHI</div>
+  <nav aria-label="Scenarios"><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
   <button id="history" aria-haspopup="dialog">Field notes</button>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="partition">
+  <div class="top">
+    <div><small id="date">Summer 323 BCE · Season 1 of 6</small><h1>The Partition</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="stock">11</dd></div>
+      <div><dt>Silver</dt><dd id="coins">2</dd></div>
+      <div><dt>Seals</dt><dd id="seals">0 / 4</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Campaign map">
+      <div class="map"><!--REGION--></div>
+      <div class="legend"><span>⚑ Army</span><span>◉ Destination</span><span>✓ Seal held</span></div>
+      <div id="journal" aria-live="polite"></div>
+    </section>
+    <section class="panel" aria-label="Seasonal orders">
+      <small id="camp">The council of Babylon</small>
+      <h2 id="objective">Four seals in six seasons</h2>
+      <p id="mandate">Enable JavaScript and WebAssembly to play.</p>
+      <div id="order-form">
+        <label for="target">March to</label>
+        <select id="target" disabled></select>
+        <p id="insight"></p>
+        <label class="trade"><input type="checkbox" id="trade" disabled> Buy 4 grain for 3 silver before marching</label>
+        <div id="ledger"></div>
+      </div>
+      <p id="projection" role="status"></p>
+      <button id="advance" disabled>End season</button>
+      <div class="actions"><button id="rewind" disabled>↶ Undo</button><button id="save" disabled>Save / Load</button><button id="new" disabled>Restart</button></div>
+    </section>
+  </div>
+</main>
+<main class="wrap" id="nile" hidden>
   <div class="top">
     <div><small>Egypt &nbsp; / &nbsp; The First War of the Successors</small><h1>The Nile Crossing</h1></div>
     <dl>
@@ -43,10 +77,20 @@
     </section>
   </div>
 </main>
-<footer class="wrap"><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
+<footer class="wrap" id="campaign-footer"><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
+<footer class="wrap" id="nile-footer" hidden><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
 <dialog aria-labelledby="notes">
 <form method="dialog"><button>Close ×</button></form>
-<small>Field notes</small><h2 id="notes">Perdiccas and the Nile</h2>
+<div id="partition-notes">
+<small>Field notes · Babylon</small><h2 id="council">Who governs the empire?</h2>
+<p>Alexander died at Babylon in 323 BCE. His generals divided responsibility for the provinces, called satrapies. Perdiccas held the regency, while Ptolemy received Egypt. A title in Babylon was one thing. Getting distant governors to cooperate was another.</p>
+<h3>Your commission</h3>
+<p>Bring four different city seals back to Babylon by the end of season six. Select a connected city on the map or use the destination list. Each march takes one season and costs four grain. Winter adds three. The Babylon–Damascus and Damascus–Memphis roads each add two.</p>
+<p>Buy grain before departure if needed. You must reach the city before collecting its first gift. Each arrival also pays one silver in tax. Cities keep their seals on the map after the first visit. Undo any order, even after defeat.</p>
+<p>This mission, the roads, gifts and timetable are fictional. The map compresses geography and does not depict satrapy borders. The army represents a delegation with its escort.</p>
+<p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18A%2A.html#3" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.2–3</a> · online</p>
+</div>
+<div id="river-notes" hidden><small>Field notes</small><h2 id="notes">Perdiccas and the Nile</h2>
 <p>Alexander died in Babylon in 323 BCE. His generals fought over who would control his empire. Perdiccas, the regent, marched into Egypt against Ptolemy.</p>
 <p>Diodorus describes elephants stationed upstream to break the current and horsemen downstream to rescue men swept away. As the crossing grew deeper, men who had waded out struggled to get back. Perdiccas lost the trust of his officers and was murdered during the campaign.</p>
 <h3>Your orders</h3>
@@ -55,7 +99,17 @@
 <h3>Further reading · online</h3>
 <p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18B%2A.html#34" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.34–36</a><br>
 <a href="https://www.worldhistory.org/Wars_of_the_Diadochi/" target="_blank" rel="noopener noreferrer">Donald L. Wasson, Wars of the Diadochi</a></p>
+</div>
 <details><summary>Credits and licences</summary><pre><!--CREDITS--></pre></details>
+</dialog>
+<dialog id="archive" aria-labelledby="archive-title">
+<form method="dialog"><button>Close ×</button></form>
+<small>The Partition</small><h2 id="archive-title">Campaign records</h2>
+<p>Save one campaign in this browser or copy the current code below to keep it elsewhere. Loading replaces the active campaign.</p>
+<div class="actions"><button id="write">Save in browser</button><button id="read">Load browser save</button></div>
+<label for="code">Campaign code</label>
+<textarea id="code" rows="4" maxlength="256" spellcheck="false"></textarea>
+<button id="restore">Load code</button><p role="status" id="message"></p>
 </dialog>
 <script type="module">
 const wasmBase64='<!--MODULE-->'

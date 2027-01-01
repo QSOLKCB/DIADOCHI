@@ -1,16 +1,15 @@
 """Optional integration check. Requires local Python Playwright and Chromium."""
 from pathlib import Path
-import os
+from renderer import launch
 from playwright.sync_api import sync_playwright, expect
 
 url = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM'), headless=True,
-                                args=['--disable-gpu'])
-    print('Chromium', browser.version)
+    browser = launch(p)
     for width in (1360, 390, 320):
-        page = browser.new_page(offline=True, viewport={'width':width, 'height':830},
+        context = browser.new_context(offline=True, viewport={'width':width, 'height':830},
                                 reduced_motion='reduce' if width < 600 else 'no-preference')
+        page = context.new_page()
         errors, requests = [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('request', lambda request: requests.append(request.url))
@@ -24,11 +23,90 @@ with sync_playwright() as p:
             loc('#march').click()
             expect(loc('#march')).to_be_enabled()
         buttons = loc('#choices button')
+        def campaign(title, grain, silver):
+            expect(loc('#objective')).to_have_text(title)
+            expect(loc('#stock')).to_have_text(str(grain))
+            expect(loc('#coins')).to_have_text(str(silver))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+        def advance(destination, buy=False):
+            loc('#target').select_option(value=str(destination))
+            if buy:
+                loc('#trade').check()
+            loc('#advance').click()
+
+        opening = 'Four seals in six seasons'
+        campaign(opening,11,2)
+        expect(loc('#trade')).to_be_disabled()
+        loc('#history').click()
+        expect(loc('#council')).to_be_visible()
+        page.keyboard.press('Escape')
+        loc('#towns > g').nth(2).click()
+        expect(loc('#target')).to_have_value('2')
+        advance(1)
+        campaign(opening,8,7)
+        advance(2)
+        campaign(opening,6,10)
+        expect(loc('#date')).to_contain_text('Winter')
+        loc('#save').click()
+        code = loc('#code').input_value()
+        loc('#write').click()
+        expect(loc('#message')).to_have_text('Saved in this browser.')
+        page.keyboard.press('Escape')
+        if width == 1360:
+            other = page.context.new_page()
+            other.goto(url)
+            other.locator('#save').click()
+            other.locator('#read').click()
+            expect(other.locator('#stock')).to_have_text('6')
+            other.locator('#rewind').click()
+        advance(3)
+        campaign('The army goes hungry',0,10)
+        loc('#rewind').click()
+        campaign(opening,6,10)
+        advance(3,True)
+        campaign(opening,8,8)
+        page.reload()
+        loc('#save').click()
+        loc('#read').click()
+        campaign(opening,6,10)
+        advance(3,True)
+        campaign(opening,8,8)
+        if width == 1360:
+            loc('#save').click()
+            loc('#write').click()
+            expect(loc('#message')).to_have_text('Saved in this browser.')
+            page.keyboard.press('Escape')
+            other.locator('#save').click()
+            other.locator('#write').click()
+            expect(other.locator('#write')).to_have_text('Replace existing save')
+            other.locator('#read').click()
+            expect(other.locator('#seals')).to_have_text('3 / 4')
+            other.close()
+        advance(4)
+        advance(0)
+        campaign('The council agrees',1,11)
+        loc('#save').click()
+        loc('#code').fill('{"version":42}')
+        loc('#restore').click()
+        expect(loc('#message')).to_contain_text('Current orders kept')
+        loc('#code').fill(code)
+        loc('#restore').click()
+        campaign(opening,6,10)
+        loc('#new').click()
+        for city in (2,3,4,5,4):
+            advance(city)
+        advance(3,True)
+        expect(loc('#objective')).to_have_text('The council has closed')
+        loc('#rewind').click()
+        advance(0,True)
+        campaign('The council agrees',1,8)
+        loc('#nile-link').click()
         expect_screen('The vanguard',56,6,0)
         loc('#history').click()
-        expect(loc('dialog')).to_be_visible()
+        expect(loc('dialog').first).to_be_visible()
         page.keyboard.press('Escape')
-        expect(loc('dialog')).not_to_be_visible()
+        expect(loc('dialog').first).not_to_be_visible()
         loc('#pins g').nth(1).click()
         expect(loc('#forecast')).to_contain_text('42 grain')
         march()
@@ -59,10 +137,12 @@ with sync_playwright() as p:
         expect_screen('Fort supplied',2,1,3)
         march()
         expect_screen('The vanguard',56,6,0)
-        assert requests == [url], requests
+        loc('#campaign-link').click()
+        campaign('The council agrees',1,8)
+        assert requests == [url,url], requests
         assert not errors, errors
-        print(width, 'px · win, loss, undo, restart, notes, no network')
-        page.close()
+        print(width, 'px · both scenarios, saves, endings, undo, notes, no network')
+        context.close()
     page = browser.new_page(offline=True)
     # A future scenario name may contain markup-like text. Keep it literal.
     label = '<i>North</i> & ferry'
@@ -76,6 +156,8 @@ with sync_playwright() as p:
     page = browser.new_page(offline=True)
     page.add_init_script('window.WebAssembly = undefined')
     page.goto(url)
+    expect(page.locator('#objective')).to_have_text('Orders unavailable')
+    expect(page.locator('#advance')).to_be_disabled()
     expect(page.locator('#title')).to_have_text('Orders unavailable')
     expect(page.locator('#march')).to_be_disabled()
     print('Missing WASM stops orders')

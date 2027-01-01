@@ -1,46 +1,7 @@
 <svg viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">The Nile crossing routes</title>
 <desc id="map-desc">Three roads lead west from the camp. The ferry is at the top, the pontoon in the centre and the ford at the bottom. The map is schematic.</desc>
-<defs>
-  <linearGradient id="sand" x2=".95" y2=".32"><stop stop-color="#cda465"/><stop offset=".35" stop-color="#ecd39e"/><stop offset=".58" stop-color="#ead3a6"/><stop offset="1" stop-color="#d1a964"/></linearGradient>
-  <linearGradient id="water" x2=".9" y2=".25"><stop stop-color="#457f80"/><stop offset=".5" stop-color="#246070"/><stop offset="1" stop-color="#40888c"/></linearGradient>
-  <pattern id="foam" width="39" height="69" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
-    <path d="M9 2q-5 11 0 24m16 2q-7 18 0 29m4-22q-3 5-1 9M13 8l-1 8" fill="none" stroke="#c5ebd0" opacity=".4"/>
-  </pattern>
-  <pattern id="plots" width="50" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
-    <path fill="#859257" d="M0 0h50v40H0z"/><path fill="#a7a554" d="M1 0h17v39H1zM19 18h31v8H19z"/><path d="M20 3h30M20 6h30M20 9h30M20 12h30M20 15h30" fill="none" stroke="#63774b"/><path d="M18 0v40M0 0h50M0 26h50" fill="none" stroke="#d5be80" stroke-width="2"/>
-  </pattern>
-  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
-  <path id="stream" fill="none" d="M392 -40 C391 54 315 91 345 151 S450 232 418 303 S312 370 352 462 L372 530"/>
-  <g id="palm">
-    <path d="M-1 10l12 2-13 2-4-2z" fill="#5b4623" opacity=".45"/>
-    <path d="M0 12L-3 -3" stroke="#69451d" stroke-width="3"/>
-    <path d="M-3 -4Q-11 -14 -15 -3L-9 -6L-13 0Q-9 -4 -3 -4Q-12 0 -6 6Q-5 1 -2 -4L4 4L3 -1L8 2Q6 -6 -2 -5Q5 -10 10 -5Q6 -17 -3 -6Q-2 -14 -8 -15Z" fill="#334e37"/>
-    <path d="M-11 -9L-4 -5L4 -11L-3 -3Z" fill="#b1b659"/>
-  </g>
-  <g id="grove"><use href="#palm" x="-13" y="-10"/><use href="#palm" x="10" y="-4"/><use href="#palm" x="-5" y="6"/></g>
-  <g id="hill">
-    <path d="M-52 15L-31 -7L-22 -3L-4 -26L14 -5L20 -10L45 17L16 12L-9 17Z" fill="#edcf90"/>
-    <path d="M-52 15L-31 -7L-37 6L-28 2L-35 11L-20 2L-4 -26L-8 -9L-4 -13L-12 4L1 -4L-8 11L13 -1L20 -10L17 0L26 9L12 6L-9 17Z" fill="#ae753e"/>
-    <path d="M-52 15L-31 -7L-22 -3L-4 -26L14 -5L20 -10L45 17M-33 17l12-1m13 5l13-4m19-2l8 3" fill="none" stroke="#875630" stroke-width="1.4"/>
-  </g>
-  <g id="sail">
-    <path d="M-16 9Q0 18 17 8Q13 18 -10 16Z" fill="#582f1a"/>
-    <path d="M-3 12V-18L11 9Z" fill="#ffefd0"/><path d="M-5 -12L-14 7L-5 9Z" fill="#dca462"/>
-    <path d="M-3 -21V12" stroke="#573822" stroke-width="1.4"/>
-  </g>
-  <g id="tent">
-    <path d="M-22 11L14 4L32 11L13 16Z" fill="#623a21" opacity=".4"/>
-    <path d="M-22 11L-7 -13H9L23 10Z" fill="#b55432" stroke="#703425"/><path d="M-7 -13L7 11H-22Z" fill="#fae5ad" stroke="#754024"/>
-    <path d="M-7 -4L-1 11H-13Z" fill="#60361e"/><path d="M-3 -12L11 10M4 -12L18 10" stroke="#ea9c5d" stroke-width="2"/>
-  </g>
-  <g id="tower">
-    <path d="M-10 -13L0 -18L11 -13L12 13L1 17L-11 13Z" fill="#70422c" stroke="#583623"/>
-    <path d="M-10 -13L1 -8V16L-11 13Z" fill="#be7838"/><path d="M-10 -13L0 -18L11 -13L1 -8Z" fill="#ffe9af"/>
-    <path d="M-5 -6V1M6 -6V1" stroke="#452e22" stroke-width="2"/>
-  </g>
-  <g id="ripple"><path d="M-14 0q10 5 27 1M-5 5q9 3 14 0" fill="none" stroke="#ffefc7" stroke-width="1.4"/></g>
-</defs>
+
 <rect width="760" height="490" fill="url(#sand)"/>
 <g opacity=".78">
   <use href="#hill" transform="translate(54 77) scale(.85)"/><use href="#hill" transform="translate(123 62) scale(.75)"/><use href="#hill" x="111" y="89"/>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIADOCHI · The Nile Crossing</title>
+<title>DIADOCHI · The Partition</title>
 <style>:root {color-scheme:dark; --gold:#e6bf78; --ivory:#fff1d5; --dim:#bdc7c0; --rule:#ad99644d; --serif:Georgia,'Times New Roman',serif}
 * {box-sizing:border-box}
 body {margin:0; background:radial-gradient(ellipse at 26% 50%,#20393a 0%,#0e232a 54%,#09171e 86%); min-height:100vh; color:var(--ivory); font:15px/1.45 system-ui,sans-serif}
@@ -90,32 +90,60 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
   footer.wrap {flex-wrap:wrap;gap:8px}
   #pins circle {r:27px}
 }
+[hidden] {display:none!important}
+nav {display:flex;gap:22px}
+nav a {text-decoration:none;color:var(--dim);padding:10px 2px}
+nav a[aria-current=page] {border-bottom:2px solid var(--gold);color:var(--gold)}
+#partition .panel {padding:19px}
+#partition h2 {font-size:28px}
+#partition p {margin-bottom:10px}
+#order-form label:not(.trade),#archive label {display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+select,textarea {display:block;width:100%;font:inherit;color:var(--ivory);background:#0b1d26;border:1px solid #847953;border-radius:3px;padding:10px;margin:5px 0 10px}
+select {font:20px var(--serif)}
+#insight {font-size:14px;color:var(--dim)}
+.trade {display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;padding:6px 0 10px}
+.trade input {accent-color:var(--gold);width:18px;height:18px;flex-shrink:0;margin:0}
+.trade:has(:disabled) {color:#a5b4b4}
+#ledger {border-block:1px solid var(--rule);padding:9px 0;white-space:pre-line;font-size:14px;line-height:1.6}
+#projection {color:var(--gold);font-size:14px;margin-top:auto;padding-top:10px}
+#projection.danger {color:#ffb59f}
+#advance {background:linear-gradient(120deg,#f6d690,#deb168);color:#2f271a;min-height:46px;font:600 19px var(--serif)}
+#advance:disabled {display:none}
+#advance:enabled:hover {filter:brightness(1.12)}
+#journal {padding:11px 0;border-top:1px solid var(--rule);color:var(--dim);font-size:14px}
+#journal strong {display:block;color:var(--ivory);font:19px/1.45 var(--serif);margin-bottom:4px}
+.legend {display:flex;justify-content:center;gap:22px;padding:10px 0;color:var(--gold);font-size:14px}
+#highways path {stroke:#533722;stroke-width:3;stroke-dasharray:3 8;opacity:.52}
+#highways .open {opacity:1;stroke-width:4}
+#highways .chosen {stroke:#aa3018;stroke-width:6;stroke-dasharray:10 7}
+#towns circle {fill:#efc674;fill-opacity:.2;stroke:#765024;stroke-dasharray:2 5;stroke-width:2}
+#towns .current circle {stroke:#fff0bd;fill:#923c27;fill-opacity:.8;stroke-dasharray:none;stroke-width:4}
+#towns .reachable {cursor:pointer}
+#towns .reachable circle {stroke:#4b3428;fill:#ffe4a2;fill-opacity:.76;stroke-dasharray:none}
+#towns .chosen circle,#towns .reachable:hover circle {stroke:#a43119;stroke-width:5;fill:#fff0cd}
+#towns text {font:bold 23px Georgia,serif;fill:#372218;stroke:#efcf91;stroke-width:6px;paint-order:stroke}
+#towns .stamp {display:none;fill:#174737;stroke:#ffecb3;font:900 31px system-ui}
+#towns .held .stamp {display:block}
+#archive button {border-color:var(--rule);margin-bottom:14px}
+#message {min-height:24px;color:var(--gold)}
+@media(max-width:940px) {
+  #partition .panel {padding:14px}
+  nav {gap:12px}
+  .brand {letter-spacing:3px;font-size:20px}
+}
+@media(max-width:760px) {
+  .bar {flex-wrap:wrap;height:auto;padding:6px 0 0}
+  nav {order:3;width:100%;justify-content:space-around}
+  .legend {font-size:12px;gap:11px}
+  #journal {font-size:13px}
+  #journal strong {font-size:16px}
+  #towns text {font-size:27px}
+  #partition h2 {font-size:25px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap bar">
-  <div class="brand"><svg viewBox="-32 -32 64 64" width="38" height="38" aria-hidden="true">
-    <g fill="currentColor"><path id="star" d="M0-32L3-10L0-7L-3-10ZM-8-19L-1-9L-5-8Z"/>
-    <g id="pair"><use href="#star" transform="rotate(45)"/><use href="#star" transform="rotate(90)"/></g>
-    <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
-    <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
-  </svg>DIADOCHI</div>
-  <button id="history" aria-haspopup="dialog">Field notes</button>
-</div></header>
-<main class="wrap">
-  <div class="top">
-    <div><small>Egypt &nbsp; / &nbsp; The First War of the Successors</small><h1>The Nile Crossing</h1></div>
-    <dl>
-      <div><dt>Grain</dt><dd id="grain">—</dd></div>
-      <div><dt>Silver</dt><dd id="silver">—</dd></div>
-      <div><dt>Arrived</dt><dd><span id="arrived">0</span> / 3</dd></div>
-    </dl>
-  </div>
-  <div class="board">
-    <section aria-label="Campaign map">
-      <div class="map"><svg viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
-<title id="map-title">The Nile crossing routes</title>
-<desc id="map-desc">Three roads lead west from the camp. The ferry is at the top, the pontoon in the centre and the ford at the bottom. The map is schematic.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
   <linearGradient id="sand" x2=".95" y2=".32"><stop stop-color="#cda465"/><stop offset=".35" stop-color="#ecd39e"/><stop offset=".58" stop-color="#ead3a6"/><stop offset="1" stop-color="#d1a964"/></linearGradient>
   <linearGradient id="water" x2=".9" y2=".25"><stop stop-color="#457f80"/><stop offset=".5" stop-color="#246070"/><stop offset="1" stop-color="#40888c"/></linearGradient>
@@ -156,6 +184,167 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
   </g>
   <g id="ripple"><path d="M-14 0q10 5 27 1M-5 5q9 3 14 0" fill="none" stroke="#ffefc7" stroke-width="1.4"/></g>
 </defs>
+</svg>
+
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="-32 -32 64 64" width="38" height="38" aria-hidden="true">
+    <g fill="currentColor"><path id="star" d="M0-32L3-10L0-7L-3-10ZM-8-19L-1-9L-5-8Z"/>
+    <g id="pair"><use href="#star" transform="rotate(45)"/><use href="#star" transform="rotate(90)"/></g>
+    <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
+    <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
+  </svg>DIADOCHI</div>
+  <nav aria-label="Scenarios"><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
+  <button id="history" aria-haspopup="dialog">Field notes</button>
+</div></header>
+<main class="wrap" id="partition">
+  <div class="top">
+    <div><small id="date">Summer 323 BCE · Season 1 of 6</small><h1>The Partition</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="stock">11</dd></div>
+      <div><dt>Silver</dt><dd id="coins">2</dd></div>
+      <div><dt>Seals</dt><dd id="seals">0 / 4</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Campaign map">
+      <div class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="regional-title regional-desc">
+<title id="regional-title">The roads from Babylon</title>
+<desc id="regional-desc">Schematic map. From Babylon the army can travel to Susa, Ecbatana, Thapsacus or Damascus. An outer road connects those cities in that order and continues to Memphis.</desc>
+<defs>
+  <path id="coast" d="M-5 32L78 62L108 51L144 87L163 74L183 97L173 119L180 137L159 165L151 208L126 264L74 301L43 292L-5 300Z M532 483L555 413L542 393L552 350L577 359L595 391L623 417L704 443L741 432L803 445V483Z M629 -5Q639 58 687 52T779 -5Z M135 483L119 419L91 361L133 404L148 357L151 416L215 483Z"/>
+  <path id="rivers" fill="none" d="M245 -4Q226 23 267 57T302 104Q326 135 368 166T408 218Q406 244 467 265T506 317L548 358 M374 -4Q358 43 399 74T432 121Q447 179 477 204T499 251Q484 281 532 309L550 358 M59 483Q74 443 65 419T90 365L78 327L51 299M78 327L86 292M78 327L28 289"/>
+  <g id="citadel" stroke="#54301b" stroke-width="1.5">
+    <ellipse fill="#744524" opacity=".4" cx="5" cy="11" rx="30" ry="7"/>
+    <path fill="#c07a38" d="M-20 11V-13H20V11Z"/>
+    <path fill="#eed299" d="M-22-9L-12-23H12L22-9Z"/>
+    <path fill="#f7cf83" d="M-24 11V-8H-13V11ZM13 11V-8H24V11Z"/>
+    <path fill="#922f1e" d="M-27-8L-19-18L-11-8ZM11-8L19-18L27-8Z"/>
+    <path fill="#392718" d="M-5 11V2Q0-6 5 2V11Z"/>
+  </g>
+  <g id="palace" stroke="#54301b" stroke-width="1.5">
+    <path fill="#a35730" d="M-26 13V0H-19V-10H-12V-21H12V-10H19V0H26V13Z"/>
+    <path fill="#ffd58d" d="M-27 0H27V4H-27ZM-20-10H20V-6H-20ZM-13-21H13V-17H-13Z"/>
+    <path fill="#34656a" d="M-7 13V-6H7V13Z"/><path d="M-2 13V3Q0-3 2 3V13Z"/>
+  </g>
+  <g id="temple" stroke="#54301b" stroke-width="1.5">
+    <path fill="#af5f35" d="M-25 12L-21-15H-3V12ZM25 12L21-15H3V12Z"/>
+    <path fill="#ffde97" d="M-22-18H-2V-14H-22ZM2-18H22V-14H2ZM-25 9H25V13H-25Z"/>
+    <path fill="#3e3529" d="M-4 9V-9H4V9Z"/>
+  </g>
+  <g id="marchFlag">
+    <path d="M0 0V-48" stroke="#fff1cf" stroke-width="5"/>
+    <path d="M0 0V-48" stroke="#37271b" stroke-width="2"/>
+    <path d="M1-47L36-41L25-34L31-25L1-29Z" fill="#9d241c" stroke="#fff0c5" stroke-width="1.5"/>
+    <path d="M12-42L17-37L12-32L7-37Z" fill="#f9da78"/>
+  </g>
+  <g id="cairn"><path d="M-20 6Q-8-6 12 2M-6 8Q7 1 21 6M-13-1l10-4" stroke="#8d5933" stroke-width="1.4" fill="none"/></g>
+</defs>
+<rect width="800" height="480" fill="url(#sand)"/>
+<path fill="#b27938" opacity=".21" d="M171 324L334 219L457 308L568 480H245ZM549 0H800V434L702 379L567 174Z"/>
+<g opacity=".82">
+  <use href="#hill" x="60" y="33"/><use href="#hill" x="137" y="40"/><use href="#hill" x="218" y="46"/>
+  <use href="#hill" x="324" y="32"/><use href="#hill" x="413" y="43"/><use href="#hill" x="495" y="52"/>
+  <use href="#hill" x="523" y="88"/><use href="#hill" x="545" y="122"/><use href="#hill" x="552" y="170"/>
+  <use href="#hill" x="558" y="211"/><use href="#hill" x="603" y="231"/><use href="#hill" x="659" y="250"/>
+  <use href="#hill" x="712" y="283"/><use href="#hill" x="738" y="328"/><use href="#hill" x="760" y="381"/>
+  <use href="#hill" x="745" y="100"/><use href="#hill" x="708" y="139"/>
+</g>
+<use href="#rivers" stroke="#698245" stroke-width="35" opacity=".42"/>
+<use href="#rivers" stroke="url(#plots)" stroke-width="21" opacity=".7"/>
+<use href="#rivers" stroke="#276271" stroke-width="5"/>
+<use href="#rivers" stroke="#90c3ad" stroke-width="1.5"/>
+<use href="#coast" fill="url(#water)" stroke="#80623b" stroke-width="7"/>
+<use href="#coast" fill="url(#foam)" stroke="#fae2ad" stroke-width="3"/>
+<path d="M49 147L74 140L97 141L122 129L107 146L82 159L67 153Z" fill="#e5c182" stroke="#fcdf9f" stroke-width="2"/>
+<use href="#sail" x="111" y="194"/><use href="#sail" x="52" y="249"/>
+<use href="#sail" x="592" y="447"/>
+<g fill="#ffedc6" font-family="Georgia,serif" font-style="italic" font-size="16" letter-spacing="1" text-anchor="middle">
+  <text x="0" transform="translate(77 115) rotate(12)">Mediterranean</text>
+  <text transform="translate(691 28)">Caspian</text>
+  <text transform="translate(158 451) rotate(45)">Red Sea</text>
+</g>
+<g opacity=".56">
+  <use href="#cairn" x="288" y="295"/><use href="#cairn" x="315" y="312"/>
+  <use href="#cairn" x="237" y="382"/><use href="#cairn" x="471" y="365"/>
+  <use href="#cairn" x="446" y="351"/><use href="#cairn" x="391" y="421"/>
+  <use href="#cairn" x="338" y="232"/><use href="#cairn" x="370" y="248"/>
+  <use href="#cairn" x="685" y="384"/><use href="#cairn" x="208" y="144"/>
+</g>
+<use href="#grove" x="405" y="205"/><use href="#grove" x="513" y="307"/>
+<use href="#grove" x="175" y="215"/><use href="#grove" x="41" y="411"/>
+<use href="#grove" x="55" y="335"/><use href="#grove" x="663" y="341"/>
+<use href="#palm" x="273" y="85"/><use href="#palm" x="323" y="138"/>
+<g fill="#704929" font-family="Georgia,serif" letter-spacing="4" text-anchor="middle" font-size="14">
+  <text x="57" y="453">EGYPT</text><text x="235" y="182">SYRIA</text>
+  <text x="704" y="69">MEDIA</text><text x="399" y="322">BABYLONIA</text>
+  <text x="635" y="375">SUSIANA</text><text x="359" y="386" opacity=".7">ARABIAN DESERT</text>
+</g>
+<g id="highways" stroke-linecap="round" fill="none">
+  <path data-road="01" d="M468 265Q534 276 546 289T650 305"/>
+  <path data-road="02" d="M468 265Q513 235 535 190T620 116"/>
+  <path data-road="03" d="M468 265Q406 247 377 186T302 106"/>
+  <path data-road="04" d="M468 265Q395 273 332 251T214 234"/>
+  <path data-road="12" d="M650 305Q615 230 631 188T620 116"/>
+  <path data-road="23" d="M620 116Q480 97 437 110T302 106"/>
+  <path data-road="34" d="M302 106Q244 126 214 234"/>
+  <path data-road="45" d="M214 234Q192 295 160 310T90 365"/>
+</g>
+<g id="towns" text-anchor="middle">
+  <g transform="translate(468 265)"><circle r="32"/><use href="#palace"/><text y="44">Babylon</text></g>
+  <g transform="translate(650 305)"><circle r="32"/><use href="#citadel"/><text y="44">Susa</text></g>
+  <g transform="translate(620 116)"><circle r="32"/><use href="#citadel"/><text y="44">Ecbatana</text></g>
+  <g transform="translate(302 106)"><circle r="32"/><use href="#citadel"/><text y="44">Thapsacus</text></g>
+  <g transform="translate(214 234)"><circle r="32"/><use href="#citadel"/><text y="44">Damascus</text></g>
+  <g transform="translate(90 365)"><circle r="32"/><use href="#temple"/><text y="44">Memphis</text></g>
+</g>
+<g id="army" pointer-events="none"><use href="#marchFlag" x="0" y="-16"/></g>
+<g transform="translate(740 203)" fill="#654526" text-anchor="middle">
+  <circle r="25" fill="none" stroke="#9e6838"/>
+  <path d="M0-31L6-6L28 0L6 6L0 27L-6 6L-28 0L-6-6Z"/>
+  <path d="M0-27V0L5-5ZM0 23V0L-5 5Z" fill="#fff1cc"/>
+  <text y="-35" font-family="Georgia,serif">N</text>
+</g>
+<rect width="800" height="480" filter="url(#paper)" opacity=".12" pointer-events="none"/>
+<g fill="none" stroke="#785835" pointer-events="none">
+  <rect x="7" y="7" width="786" height="466" stroke-width="2"/><rect x="12" y="12" width="776" height="456"/>
+</g>
+</svg>
+</div>
+      <div class="legend"><span>⚑ Army</span><span>◉ Destination</span><span>✓ Seal held</span></div>
+      <div id="journal" aria-live="polite"></div>
+    </section>
+    <section class="panel" aria-label="Seasonal orders">
+      <small id="camp">The council of Babylon</small>
+      <h2 id="objective">Four seals in six seasons</h2>
+      <p id="mandate">Enable JavaScript and WebAssembly to play.</p>
+      <div id="order-form">
+        <label for="target">March to</label>
+        <select id="target" disabled></select>
+        <p id="insight"></p>
+        <label class="trade"><input type="checkbox" id="trade" disabled> Buy 4 grain for 3 silver before marching</label>
+        <div id="ledger"></div>
+      </div>
+      <p id="projection" role="status"></p>
+      <button id="advance" disabled>End season</button>
+      <div class="actions"><button id="rewind" disabled>↶ Undo</button><button id="save" disabled>Save / Load</button><button id="new" disabled>Restart</button></div>
+    </section>
+  </div>
+</main>
+<main class="wrap" id="nile" hidden>
+  <div class="top">
+    <div><small>Egypt &nbsp; / &nbsp; The First War of the Successors</small><h1>The Nile Crossing</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="grain">—</dd></div>
+      <div><dt>Silver</dt><dd id="silver">—</dd></div>
+      <div><dt>Arrived</dt><dd><span id="arrived">0</span> / 3</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Campaign map">
+      <div class="map"><svg viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">The Nile crossing routes</title>
+<desc id="map-desc">Three roads lead west from the camp. The ferry is at the top, the pontoon in the centre and the ford at the bottom. The map is schematic.</desc>
+
 <rect width="760" height="490" fill="url(#sand)"/>
 <g opacity=".78">
   <use href="#hill" transform="translate(54 77) scale(.85)"/><use href="#hill" transform="translate(123 62) scale(.75)"/><use href="#hill" x="111" y="89"/>
@@ -233,10 +422,20 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
     </section>
   </div>
 </main>
-<footer class="wrap"><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
+<footer class="wrap" id="campaign-footer"><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
+<footer class="wrap" id="nile-footer" hidden><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
 <dialog aria-labelledby="notes">
 <form method="dialog"><button>Close ×</button></form>
-<small>Field notes</small><h2 id="notes">Perdiccas and the Nile</h2>
+<div id="partition-notes">
+<small>Field notes · Babylon</small><h2 id="council">Who governs the empire?</h2>
+<p>Alexander died at Babylon in 323 BCE. His generals divided responsibility for the provinces, called satrapies. Perdiccas held the regency, while Ptolemy received Egypt. A title in Babylon was one thing. Getting distant governors to cooperate was another.</p>
+<h3>Your commission</h3>
+<p>Bring four different city seals back to Babylon by the end of season six. Select a connected city on the map or use the destination list. Each march takes one season and costs four grain. Winter adds three. The Babylon–Damascus and Damascus–Memphis roads each add two.</p>
+<p>Buy grain before departure if needed. You must reach the city before collecting its first gift. Each arrival also pays one silver in tax. Cities keep their seals on the map after the first visit. Undo any order, even after defeat.</p>
+<p>This mission, the roads, gifts and timetable are fictional. The map compresses geography and does not depict satrapy borders. The army represents a delegation with its escort.</p>
+<p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18A%2A.html#3" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.2–3</a> · online</p>
+</div>
+<div id="river-notes" hidden><small>Field notes</small><h2 id="notes">Perdiccas and the Nile</h2>
 <p>Alexander died in Babylon in 323 BCE. His generals fought over who would control his empire. Perdiccas, the regent, marched into Egypt against Ptolemy.</p>
 <p>Diodorus describes elephants stationed upstream to break the current and horsemen downstream to rescue men swept away. As the crossing grew deeper, men who had waded out struggled to get back. Perdiccas lost the trust of his officers and was murdered during the campaign.</p>
 <h3>Your orders</h3>
@@ -245,7 +444,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 <h3>Further reading · online</h3>
 <p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18B%2A.html#34" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.34–36</a><br>
 <a href="https://www.worldhistory.org/Wars_of_the_Diadochi/" target="_blank" rel="noopener noreferrer">Donald L. Wasson, Wars of the Diadochi</a></p>
-<details><summary>Credits and licences</summary><pre>DIADOCHI · The Nile Crossing | QSOL-IMC
+</div>
+<details><summary>Credits and licences</summary><pre>DIADOCHI · The Partition and The Nile Crossing | QSOL-IMC
 Experimental adaptation. See docs/sources.json for immutable revisions.
 web/navigation.mjs is the unmodified VANILLAJS navigation module, renamed.
 web/field.mjs extracts the 2DLab route and flow functions with the terrain dependency removed.
@@ -766,8 +966,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details>
 </dialog>
+<dialog id="archive" aria-labelledby="archive-title">
+<form method="dialog"><button>Close ×</button></form>
+<small>The Partition</small><h2 id="archive-title">Campaign records</h2>
+<p>Save one campaign in this browser or copy the current code below to keep it elsewhere. Loading replaces the active campaign.</p>
+<div class="actions"><button id="write">Save in browser</button><button id="read">Load browser save</button></div>
+<label for="code">Campaign code</label>
+<textarea id="code" rows="4" maxlength="256" spellcheck="false"></textarea>
+<button id="restore">Load code</button><p role="status" id="message"></p>
+</dialog>
 <script type="module">
-const wasmBase64='AGFzbQEAAAABEANgAABgAAF/YAR/f39/AX8DBAMAAQIEBQFwAQEBBQMBABEGCQF/AUGAgMAACwdEBAZtZW1vcnkCABFfX3dhc21fY2FsbF9jdG9ycwAAFV9fYmxvb2RfbGFzdF90cmFwX3B0cgABC25pbGVfcmVwbGF5AAIKlgMDAgALBwBBgIDAAAuIAwEFfwJAIABBA00NAEF/DwsCQAJAAkAgAA0AQQAhAUE4IQRBgAYhAgwBC0F+IQUgAUECSw0BQSpBJEEiIAEbIAFBAUYiBhshBEEBQQZBBCABGyAGGyEHQQEgAXQhBgJAAkACQCAAQQFGDQAgAkECSw0EQWwhAUEAIQhBfSEFAkACQCACDgMAAQYBC0FqIQFBAiEICyACQQFGIQUCQEEBIAJ0IgIgBnENAAJAIAdBBSAIIAUbIghPDQBBfA8LIAIgBnIhBiAHIAhrIQcLQXIgASAFGyAEaiEEIABBAkYNAEF+IQUgA0ECSw0EQWwhAUEAIQJBfSEFAkACQCADDgIABgELQWohAUECIQILQQEgA3QiBSAGcQ0CIAcgAk4NAUF8DwsgBkEKdCAHQQd0ciECIABBA0ZBD3QhAQwCCyAFIAZyIQYgByACayEHC0GAgAQgAEEDRkEPdCABIARqIgRBAEgbIQEgBkEKdCAHQQd0ciECCyACIABBDXRyIARBEGpyIAFyIQULIAUL'
+const wasmBase64='AGFzbQEAAAABGgVgAABgAAF/YAF/AGAEf39/fwF/YAJ/fwF/AwYFAAECAwQEBQFwAQEBBQMBABEGCQF/AUGAgMAACwdXBQZtZW1vcnkCABFfX3dhc21fY2FsbF9jdG9ycwAAFV9fYmxvb2RfbGFzdF90cmFwX3B0cgABC25pbGVfcmVwbGF5AAMQcGFydGl0aW9uX3JlcGxheQAECoIKBQIACwcAQYCAwAALNABBAEEBNgKAgEBBACAANgKEgEBBAEHn1J/BBDYCiIBAQQBBADYCjIBAQQBBAjYCkIBAAAuIAwEFfwJAIABBA00NAEF/DwsCQAJAAkAgAA0AQQAhAUE4IQRBgAYhAgwBC0F+IQUgAUECSw0BQSpBJEEiIAEbIAFBAUYiBhshBEEBQQZBBCABGyAGGyEHQQEgAXQhBgJAAkACQCAAQQFGDQAgAkECSw0EQWwhAUEAIQhBfSEFAkACQCACDgMAAQYBC0FqIQFBAiEICyACQQFGIQUCQEEBIAJ0IgIgBnENAAJAIAdBBSAIIAUbIghPDQBBfA8LIAIgBnIhBiAHIAhrIQcLQXIgASAFGyAEaiEEIABBAkYNAEF+IQUgA0ECSw0EQWwhAUEAIQJBfSEFAkACQCADDgIABgELQWohAUECIQILQQEgA3QiBSAGcQ0CIAcgAk4NAUF8DwsgBkEKdCAHQQd0ciECIABBA0ZBD3QhAQwCCyAFIAZyIQYgByACayEHC0GAgAQgAEEDRkEPdCABIARqIgRBAEgbIQEgBkEKdCAHQQd0ciECCyACIABBDXRyIARBEGpyIAFyIQULIAULtQYBCX9BfyECAkACQCAAQQZLDQBBACEDIAFBAEgNAAJAAkAgAA0AQQshBEGAAiEFQQAhBkEAIQdBACEAQQAhCAwBC0ELIQRBACEHQQAhA0EAIQJBACEIQQAhCUECIQoDQCADIQUCQCACRQ0AQXsPCwJAIAFBB3EiA0EFTQ0AQX4PCwJAAkAgBQ0AQQAhBiADQQVHDQELIANBAEcgBUEESnIhBgtBfSECIAUgA0YNAgJAIAYgAyAFQQFqR3FBAUcNACAFIANBAWpHDQMLAkACQAJAAkACQCABQQhxDQAgBCECDAELAkAgCkEDTg0AQXwPCyAEQQRqIgIgBEgNASAKQX1qIQoLQQdBBCAHQQJGGyEGAkACQCAFQQRHDQAgAw4GAwQEBAEDBAsgA0EERw0DCyAGQQJqIgQgBiAEIAUbIAVBBUYbIQYMAgtB/wAQAgALIAZBAmohBgsCQAJAAkAgBkEASiACIAZrIgQgAkhHDQACQCAEQQBODQBBAiECIAUhAwwDCyAKQQFqIgUgCk4NAUHFARACAAtBtQEQAgALAkACQAJAAkACQAJAIANFDQBBASADdCIKIAlxRQ0BCwJAIAMNACAIQQNKDQILIAUhCgwECwJAAkACQAJAAkAgCEEBaiICIAhIDQAgCiAJciEJAkACQAJAAkACQAJAIANBf2oOBAABAgMFCyAFQQRqIgogBUgNBiAEQQFqIQQMAwsgBUECaiIKIAVIDQYgBEECaiEEDAILIARBBWoiCiAESA0GIAohBAwKCyAFQQFqIgogBUgNBiAEQQNqIQQLIAIhCAwJCyAEQQlqIgogBE4NBkGaAhACAAtB3wEQAgALQe4BEAIAC0H9ARACAAtBhgIQAgALQZUCEAIAC0EAIQNBASECIAUhCgwDCyAKIQQLIAIhCCAFIQoLQQNBACAHQQVGGyECCyABQQR2IQEgACAHQQFqIgdHDQALIAZBGnQhByACQRh0IQYgAEEVdCEIIANBEnQhACAJQQx0IQMgCkEHdCEFC0F/IQIgAQ0AIARBEGoiASAESA0BIAMgBXIgBnIgB3IgAXIgAHIgCHIhAgsgAg8LQcICEAIACw=='
 // SPDX-License-Identifier: Apache-2.0
 // Four-neighbour, uniform-cost navigation on an immutable X/Z occupancy grid.
 const MAX_CELLS=65536;
@@ -1009,11 +1218,16 @@ function chart(replay) {
   })
 }
 // The only gameplay authority is the compiled Blood function.
-function createSimulation(bytes) {
+function instantiateGame(bytes) {
   const module = new WebAssembly.Module(bytes)
   if (WebAssembly.Module.imports(module).length) throw Error('Unexpected host dependency')
   const core = new WebAssembly.Instance(module).exports
   core.__wasm_call_ctors?.()
+  return core
+}
+
+function createSimulation(bytes) {
+  const core = instantiateGame(bytes)
   if (typeof core.nile_replay !== 'function') throw Error('Missing nile_replay')
   const errors = ['count', 'route', 'closed', 'silver']
 
@@ -1038,7 +1252,253 @@ function createSimulation(bytes) {
   return replay
 }
 
+function createCampaign(bytes) {
+  const core = instantiateGame(bytes)
+  if (typeof core.partition_replay !== 'function') throw Error('Missing partition_replay')
+  return function replayCampaign(orders) {
+    if (!Array.isArray(orders) || orders.length > 6) return {error:'count'}
+    let book = 0
+    for (const [index, id] of orders.entries()) {
+      if (!Number.isInteger(id) || id < 0 || id > 15) return {error:'route'}
+      book |= id << (4 * index)
+    }
+    const word = core.partition_replay(orders.length,book)
+    if (word < 0) {
+      const error = ['count','route','road','silver','finished'][-word-1]
+      if (!error) throw Error('Unknown campaign rejection')
+      return {error}
+    }
+    const turn = word >>> 21 & 7
+    const city = word >>> 18 & 7
+    if (turn !== orders.length || city > 5) throw Error('Invalid campaign state')
+    return {
+      turn, city, grain:(word & 127)-16, silver:word >>> 7 & 31, seals:word >>> 12 & 63,
+      outcome:['marching','united','starved','expired'][word >>> 24 & 3], cost:word >>> 26
+    }
+  }
+}
+
+function campaignCode(orders) {
+  return JSON.stringify({scenario:'DIA-001',version:1,orders})
+}
+
+function recoverCampaign(text, replay) {
+  if (typeof text !== 'string' || text.length > 256) throw Error('Invalid code length')
+  const data = JSON.parse(text)
+  if (data?.scenario !== 'DIA-001' || data.version !== 1 ||
+      Object.keys(data).length !== 3 || replay(data.orders).error)
+    throw Error('Invalid campaign')
+  return data.orders
+}
+
+const cities = [
+  ['Babylon', 'The council meets here. Return with four seals before the sixth season ends.'],
+  ['Susa', 'The treasury of Susiana offers silver. A rich escort can still run out of grain.'],
+  ['Ecbatana', 'The highland seat of Media connects the eastern road to the Euphrates.'],
+  ['Thapsacus', 'The Euphrates crossing links the roads to Syria. Its grain can carry an army through winter.'],
+  ['Damascus', 'The desert roads to Babylon and Egypt each cost two extra grain.'],
+  ['Memphis', 'Ptolemy governs Egypt. Its harvest is generous, but the return journey goes through Damascus.']
+]
+const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322','Autumn 322']
+const slot = 'diadochi.partition.v1'
+
+function startCampaign(replay) {
+  const el = id => document.getElementById(id)
+  let knownSave = null
+  let replacement
+
+  let orders = []
+  const towns = [...el('towns').children]
+  const roads = [...el('highways').children]
+  const target = el('target')
+  const trade = el('trade')
+  const title = id => cities[id][0]
+  const original = replay([])
+  const seals = state => cities.filter((_,i)=>state.seals & (1<<i)).length
+  const nameOf = order => title(order & 7)
+  const candidate = () => Number(target.value) + (trade.checked ? 8 : 0)
+  const results = {
+    united:['The council agrees', 'Your seals have reached Babylon. The governors will supply the royal army for another year.'],
+    starved:['The army goes hungry', 'The escort ran out of grain on the road. A city can only feed the army once it arrives.'],
+    expired:['The council has closed', 'Six seasons have passed. You needed four different seals and a final march back to Babylon.']
+  }
+
+  function preview() {
+    const current = replay(orders)
+    const done = current.outcome !== 'marching'
+    const destination = Number(target.value)
+    const route = [current.city,destination].sort().join('')
+    for (const road of roads) {
+      road.classList.toggle('chosen', !done && road.dataset.road === route)
+      road.classList.toggle('open', !done && road.dataset.road.includes(String(current.city)))
+    }
+    towns.forEach((town,id) => {
+      town.classList.toggle('held', Boolean(current.seals & (1<<id)))
+      town.classList.toggle('reachable', !done && !replay([...orders,id]).error)
+      town.classList.toggle('current', id === current.city)
+      town.classList.toggle('chosen', !done && id === destination)
+    })
+    const army = el('army')
+    const point = towns[current.city].transform.baseVal.getItem(0).matrix
+    army.setAttribute('transform','translate(' + point.e + ' ' + point.f + ')')
+    const forecast = el('projection')
+    forecast.classList.remove('danger')
+    if (done) {
+      forecast.textContent = current.outcome === 'starved' ? 'Short by ' + (-current.grain) + ' grain'
+        : seals(current) + ' seals · ' + current.grain + ' grain remaining'
+      return
+    }
+    const next = replay([...orders,candidate()])
+    if (next.error) throw Error('Invalid preview')
+    el('insight').textContent = cities[destination][1]
+    const earned = next.silver - current.silver + (trade.checked ? 3 : 0)
+    const harvest = next.grain - current.grain + next.cost - (trade.checked ? 4 : 0)
+    const lost = next.outcome === 'starved'
+    const receipt = lost ? 'No income until arrival'
+      : 'Arrival  +' + harvest + ' grain, +' + earned + ' silver' + (next.seals !== current.seals ? ', +1 seal' : '')
+    el('ledger').textContent = 'March  −' + next.cost + ' grain' + (current.turn === 2 ? ' (winter)' : '') + '\n' + receipt
+    forecast.classList.toggle('danger',lost || next.outcome === 'expired')
+    forecast.textContent = lost ? 'Defeat · short by ' + (-next.grain) + ' grain'
+      : next.outcome === 'expired' ? 'Defeat · the council will close'
+      : (next.outcome === 'united' ? 'Victory' : 'After march') + ' · ' + next.grain + ' grain · ' + next.silver + ' silver'
+    el('advance').textContent = 'March to ' + title(destination)
+  }
+
+  function render(preferred) {
+    const state = replay(orders)
+    const done = state.outcome !== 'marching'
+    const index = done ? state.turn-1 : state.turn
+    el('date').textContent = seasons[index] + ' BCE · Season ' + (index+1) + ' of 6'
+    el('stock').textContent = Math.max(0,state.grain)
+    el('coins').textContent = state.silver
+    el('seals').textContent = seals(state) + ' / 4'
+    el('camp').textContent = 'Royal army · ' + title(state.city)
+    el('objective').textContent = done ? results[state.outcome][0] : 'Four seals in six seasons'
+    el('mandate').textContent = done ? results[state.outcome][1] : seals(state) >= 4
+      ? 'The governors have pledged their support. Return to Babylon before the council closes.'
+      : 'Visit four different cities and return to Babylon. Collect each city’s gift once and one silver in tax on every arrival.'
+    el('campaign-engine').textContent = 'Blood / WASM · ' + state.outcome
+    el('order-form').hidden = done
+    target.replaceChildren()
+    for (let i=0; i<cities.length; i++) {
+      const next = replay([...orders,i])
+      if (!next.error) target.add(new Option(title(i) + '  ·  ' + next.cost + ' grain',String(i)))
+    }
+    if (preferred !== undefined) target.value = String(preferred & 7)
+    else if (!done && seals(state) < 4) {
+      const first = [...target.options].find(o => Number(o.value) && !(state.seals & (1<<Number(o.value))))
+      if (first) target.value = first.value
+    }
+    target.disabled = done
+    trade.checked = Boolean(preferred & 8)
+    trade.disabled = done || Boolean(replay([...orders,Number(target.value)+8]).error)
+    el('advance').disabled = done
+    if (done) el('advance').textContent = 'Campaign ended'
+    el('rewind').disabled = el('new').disabled = !state.turn
+    el('save').disabled = false
+    const journal = el('journal')
+    const route = document.createElement('strong')
+    route.textContent = [title(original.city),...orders.map(nameOf)].join(' → ')
+    const detail = document.createElement('div')
+    if (!orders.length) detail.textContent = 'Alexander is dead. Carry the council’s orders from Babylon. Winter comes in season three.'
+    else {
+      const before = replay(orders.slice(0,-1))
+      const delta = n => n > 0 ? '+' + n : String(n)
+      detail.textContent = (state.outcome === 'starved' ? 'March failed' : state.seals !== before.seals ? 'Seal secured' : 'Returned')
+        + ' · ' + delta(state.grain-before.grain) + ' grain · ' + delta(state.silver-before.silver) + ' silver'
+    }
+    journal.replaceChildren(route,detail)
+    preview()
+  }
+
+  towns.forEach((town,id) => {
+    const stamp = document.createElementNS('http://www.w3.org/2000/svg','text')
+    stamp.setAttribute('class','stamp')
+    stamp.setAttribute('x','-30')
+    stamp.setAttribute('y','-12')
+    stamp.textContent = '✓'
+    town.append(stamp)
+    town.addEventListener('click',()=>{
+      if (!town.classList.contains('reachable')) return
+      target.value = String(id)
+      preview()
+    })
+  })
+  target.onchange = trade.onchange = preview
+  el('advance').onclick = () => {
+    const next = [...orders,candidate()]
+    if (!replay(next).error) {
+      orders = next
+      render()
+    }
+  }
+  el('rewind').onclick = () => render(orders.pop())
+  el('new').onclick = () => { orders = []; render() }
+  const archive = el('archive')
+  el('save').onclick = () => {
+    replacement = undefined
+    el('write').textContent = 'Save in browser'
+    el('code').value = campaignCode(orders)
+    el('message').textContent = ''
+    archive.showModal()
+  }
+  el('write').onclick = async () => {
+    const code = campaignCode(orders)
+    const confirmed = replacement
+    function write() {
+      if (!archive.open) return
+      const current = localStorage.getItem(slot)
+      if (current !== null && current !== knownSave && current !== code && current !== confirmed) {
+        replacement = current
+        el('message').textContent = 'A different campaign is saved. Load it or explicitly replace it.'
+        el('write').textContent = 'Replace existing save'
+        return
+      }
+      localStorage.setItem(slot,code)
+      knownSave = code
+      replacement = undefined
+      el('write').textContent = 'Save in browser'
+      el('message').textContent = 'Saved in this browser.'
+    }
+    el('write').disabled = true
+    try {
+      if (navigator.locks) await navigator.locks.request(slot,write)
+      else write()
+    } catch {
+      el('message').textContent = 'Storage unavailable. Copy the campaign code instead.'
+    } finally {
+      el('write').disabled = false
+    }
+  }
+  function restore(browser) {
+    try {
+      const data = browser ? localStorage.getItem(slot) : el('code').value
+      orders = recoverCampaign(data,replay)
+      if (browser) knownSave = data
+    } catch {
+      el('message').textContent = 'No valid campaign found. Current orders kept.'
+      return
+    }
+    render()
+    archive.close()
+  }
+  el('read').onclick = () => restore(true)
+  el('restore').onclick = () => restore(false)
+  render()
+}
+
 const el = id => document.getElementById(id)
+function switchScenario() {
+  const nile = location.hash === '#nile'
+  for (const id of ['partition','campaign-footer','partition-notes']) el(id).hidden = nile
+  for (const id of ['nile','nile-footer','river-notes']) el(id).hidden = !nile
+  el('campaign-link').setAttribute('aria-current',nile ? 'false' : 'page')
+  el('nile-link').setAttribute('aria-current',nile ? 'page' : 'false')
+  document.querySelector('dialog').setAttribute('aria-labelledby',nile ? 'notes' : 'council')
+  document.title = 'DIADOCHI · ' + (nile ? 'The Nile Crossing' : 'The Partition')
+}
+window.addEventListener('hashchange',switchScenario)
+switchScenario()
 el('history').onclick = () => document.querySelector('dialog').showModal()
 
 function startGame(replay) {
@@ -1172,10 +1632,14 @@ function startGame(replay) {
 try {
   const bytes = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0))
   startGame(createSimulation(bytes))
+  startCampaign(createCampaign(bytes))
 } catch (error) {
   document.querySelectorAll('main button').forEach(button => {button.disabled = true})
   el('title').textContent = 'Orders unavailable'
   el('dispatch').textContent = 'Cannot start the Blood simulation. Check WebAssembly support and use an intact offline edition.'
+  el('objective').textContent = el('title').textContent
+  el('mandate').textContent = el('dispatch').textContent
+  el('order-form').hidden = true
   console.error(error)
 }
 </script>
