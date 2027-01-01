@@ -12,6 +12,30 @@ const cities = [
 const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322','Autumn 322']
 const slot = 'diadochi.partition.v1'
 
+// Keep the existing localStorage slot. A readwrite transaction runs the
+// synchronous compare-and-write exclusively on browsers without Web Locks.
+async function withSaveLock(write) {
+  if (navigator.locks) return navigator.locks.request(slot,write)
+  const db = await new Promise((resolve,reject)=>{
+    const request = indexedDB.open('diadochi.save-lock',1)
+    request.onupgradeneeded = () => request.result.createObjectStore('campaign')
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('campaign','readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+      tx.objectStore('campaign').get(slot).onsuccess = () => {
+        try { write() } catch (error) { reject(error) }
+      }
+    })
+  } finally {
+    db.close()
+  }
+}
+
 export function startCampaign(march, polis) {
   const el = id => document.getElementById(id)
   let knownSave = null
@@ -158,7 +182,9 @@ export function startCampaign(march, polis) {
   el('rewind').onclick = () => render(orders.pop())
   el('new').onclick = () => { orders = []; town.load([]); render() }
   const archive = el('archive')
+  let dialogId = 0
   el('save').onclick = () => {
+    dialogId++
     town.pause()
     replacement = undefined
     el('write').textContent = 'Save in browser'
@@ -169,8 +195,9 @@ export function startCampaign(march, polis) {
   el('write').onclick = async () => {
     const code = saveCode()
     const confirmed = replacement
+    const opened = dialogId
     function write() {
-      if (!archive.open) return
+      if (!archive.open || opened !== dialogId) return
       const current = localStorage.getItem(slot)
       if (current !== null && current !== knownSave && current !== code && current !== confirmed) {
         replacement = current
@@ -186,8 +213,7 @@ export function startCampaign(march, polis) {
     }
     el('write').disabled = true
     try {
-      if (navigator.locks) await navigator.locks.request(slot,write)
-      else write()
+      await withSaveLock(write)
     } catch {
       el('message').textContent = 'Storage unavailable. Copy the campaign code instead.'
     } finally {

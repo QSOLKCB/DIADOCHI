@@ -74,7 +74,12 @@ with sync_playwright() as p:
         expect(loc('#stock')).to_have_text('17')
         loc('#save').click()
         saved = loc('#code').input_value()
+        # This unprovisioned legacy route would run out of grain on march three.
+        loc('#code').fill('{"scenario":"DIA-001","version":1,"orders":[1,2,3,4,0]}')
+        loc('#restore').click()
+        expect(loc('#message')).to_contain_text('Current orders kept')
         page.keyboard.press('Escape')
+        expect(loc('#stock')).to_have_text('17')
         loc('#new').click()
         loc('#save').click()
         loc('#code').fill(saved)
@@ -104,6 +109,23 @@ with sync_playwright() as p:
         print(width,'px · construction, labour, clock, saves, dispatch, march, deadline')
         page.close()
 
+    # Two tabs from the same starting point try to save different towns.
+    context = browser.new_context(offline=True)
+    context.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined})")
+    tabs = [context.new_page(), context.new_page()]
+    for i,tab in enumerate(tabs):
+        tab.goto(root)
+        tab.locator('#plans button').nth(i).click()
+        tab.locator('#town-save').click()
+    for tab in tabs:
+        tab.locator('#write').click()
+    for tab in tabs:
+        expect(tab.locator('#message')).not_to_be_empty()
+    messages = [tab.locator('#message').text_content() for tab in tabs]
+    assert sum('Saved in this browser' in msg for msg in messages) == 1, messages
+    assert sum('different campaign' in msg for msg in messages) == 1, messages
+    context.close()
+    print('No-Web-Locks fallback preserves the first save')
     # One genuine elapsed-time run in addition to controlled clock tests.
     page = browser.new_page(offline=True)
     page.goto(root)

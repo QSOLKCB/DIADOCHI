@@ -126,3 +126,14 @@ test('1,000 deterministic states × all 50 commands against an independent econo
     }
   }
 })
+
+test('full town tape and six seasonal orders round-trip within the portable field',()=>{
+  const actions = [...Array(121).fill([31,25]).flat(),11,...Array(12).fill(0),49]
+  const orders = [2,3,4,5,4,8]
+  const text = expeditionCode(orders,actions)
+  expect(actions.length).toBe(256)
+  expect(text.length).toBeLessThanOrEqual(1024)
+  expect(restore(text)).toEqual({orders,actions})
+  expect(expeditionCode(Array(6).fill(12),Array(256).fill(31)).length).toBeLessThanOrEqual(1024)
+  expect(()=>restore(campaignCode([1,2,3,4,0]))).toThrow()
+})

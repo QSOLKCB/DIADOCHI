@@ -1600,18 +1600,21 @@ function createPolis(bytes) {
 
 function expeditionCode(orders,actions) {
   if (!actions.length) return campaignCode(orders)
-  return JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+  // 256 two-digit commands and six two-digit marches fit in the code field.
+  const text = JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+  if (text.length > 1024) throw Error('Campaign code exceeds the save field')
+  return text
 }
 
-function restoreExpedition(text,replay,polis) {
+function restoreExpedition(text,unprovisionedMarch,polis) {
   if (typeof text !== 'string' || text.length > 1024) throw Error('Invalid save size')
   const data = JSON.parse(text)
-  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,replay),actions:[]}
+  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,orders=>unprovisionedMarch(orders,null)),actions:[]}
   if (data?.scenario !== 'DIA-002' || data.version !== 2 || Object.keys(data).length !== 4 ||
       !Array.isArray(data.orders) || !Array.isArray(data.actions) || !data.actions.length)
     throw Error('Invalid expedition')
   const {cargo} = polis.town(data.actions)
-  if ((data.orders.length && !cargo) || replay(data.orders,cargo).error)
+  if ((data.orders.length && !cargo) || unprovisionedMarch(data.orders,cargo).error)
     throw Error('Invalid departure')
   return {orders:data.orders,actions:data.actions}
 }
@@ -1843,6 +1846,30 @@ const cities = [
 const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322','Autumn 322']
 const slot = 'diadochi.partition.v1'
 
+// Keep the existing localStorage slot. A readwrite transaction runs the
+// synchronous compare-and-write exclusively on browsers without Web Locks.
+async function withSaveLock(write) {
+  if (navigator.locks) return navigator.locks.request(slot,write)
+  const db = await new Promise((resolve,reject)=>{
+    const request = indexedDB.open('diadochi.save-lock',1)
+    request.onupgradeneeded = () => request.result.createObjectStore('campaign')
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('campaign','readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error)
+      tx.objectStore('campaign').get(slot).onsuccess = () => {
+        try { write() } catch (error) { reject(error) }
+      }
+    })
+  } finally {
+    db.close()
+  }
+}
+
 function startCampaign(march, polis) {
   const el = id => document.getElementById(id)
   let knownSave = null
@@ -1989,7 +2016,9 @@ function startCampaign(march, polis) {
   el('rewind').onclick = () => render(orders.pop())
   el('new').onclick = () => { orders = []; town.load([]); render() }
   const archive = el('archive')
+  let dialogId = 0
   el('save').onclick = () => {
+    dialogId++
     town.pause()
     replacement = undefined
     el('write').textContent = 'Save in browser'
@@ -2000,8 +2029,9 @@ function startCampaign(march, polis) {
   el('write').onclick = async () => {
     const code = saveCode()
     const confirmed = replacement
+    const opened = dialogId
     function write() {
-      if (!archive.open) return
+      if (!archive.open || opened !== dialogId) return
       const current = localStorage.getItem(slot)
       if (current !== null && current !== knownSave && current !== code && current !== confirmed) {
         replacement = current
@@ -2017,8 +2047,7 @@ function startCampaign(march, polis) {
     }
     el('write').disabled = true
     try {
-      if (navigator.locks) await navigator.locks.request(slot,write)
-      else write()
+      await withSaveLock(write)
     } catch {
       el('message').textContent = 'Storage unavailable. Copy the campaign code instead.'
     } finally {

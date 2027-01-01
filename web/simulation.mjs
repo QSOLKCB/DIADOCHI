@@ -122,18 +122,21 @@ export function createPolis(bytes) {
 
 export function expeditionCode(orders,actions) {
   if (!actions.length) return campaignCode(orders)
-  return JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+  // 256 two-digit commands and six two-digit marches fit in the code field.
+  const text = JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+  if (text.length > 1024) throw Error('Campaign code exceeds the save field')
+  return text
 }
 
-export function restoreExpedition(text,replay,polis) {
+export function restoreExpedition(text,unprovisionedMarch,polis) {
   if (typeof text !== 'string' || text.length > 1024) throw Error('Invalid save size')
   const data = JSON.parse(text)
-  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,replay),actions:[]}
+  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,orders=>unprovisionedMarch(orders,null)),actions:[]}
   if (data?.scenario !== 'DIA-002' || data.version !== 2 || Object.keys(data).length !== 4 ||
       !Array.isArray(data.orders) || !Array.isArray(data.actions) || !data.actions.length)
     throw Error('Invalid expedition')
   const {cargo} = polis.town(data.actions)
-  if ((data.orders.length && !cargo) || replay(data.orders,cargo).error)
+  if ((data.orders.length && !cargo) || unprovisionedMarch(data.orders,cargo).error)
     throw Error('Invalid departure')
   return {orders:data.orders,actions:data.actions}
 }
