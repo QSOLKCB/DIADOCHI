@@ -18,7 +18,13 @@ function startGame(replay) {
   let moving = false
   const buttons = routes.map((route, i) => {
     const button = document.createElement('button')
-    button.innerHTML = '<b>' + ['I','II','III'][i] + '</b><span><strong>' + route.name + '</strong><em></em></span>'
+    const numeral = document.createElement('b')
+    numeral.textContent = ['I','II','III'][i]
+    const label = document.createElement('span')
+    const name = document.createElement('strong')
+    name.textContent = route.name
+    label.append(name, document.createElement('em'))
+    button.append(numeral, label)
     button.onclick = () => {
       if (moving || button.disabled) return
       selected = i

@@ -9,7 +9,7 @@
       "rootLicense": "Apache-2.0",
       "path": "bounded.py",
       "use": "Tooling included",
-      "proposal": "Bounded subprocess output for the Blood compiler. DIADOCHI has its own replay interface and does not load the benchmark.",
+      "proposal": "Adapted for fixed Blood commands, bounded output and process-group cleanup. DIADOCHI has its own replay interface and does not load the benchmark.",
       "source": "https://github.com/QSOLKCB/blood-labs/blob/92feff1aaf314dbdab47e550ecc900a38c24f63c/bounded.py"
     },
     {

@@ -18,5 +18,7 @@ jobs:
           bun-version: 1.5.0
       - name: Check the committed WASM receipt and offline edition
         run: python3 -B tools/build.py --check
+      - name: Verify compiler dispatch and cancellation
+        run: python3 -B -m unittest discover -s tests
       - name: Verify replay, route planning and embedded WebAssembly
         run: bun test

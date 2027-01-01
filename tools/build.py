@@ -3,39 +3,36 @@ import argparse
 import base64
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import shutil
 import tempfile
 
-from bounded import capture
+from bounded import FLAGS, run_blood
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / 'web'
 BINARY = WEB / 'nile.wasm'
 OUTPUT = ROOT / 'index.html'
-FLAGS = ['build', '--offline', '--release', '--opt', '3', '--lto','full',
-         '--target','wasm32-unknown','--emit','cdylib']
 VERSION = '0.0.30'
 
 
 def compile_module():
-    env = dict(os.environ, BLOOD_TOOLCHAIN='local', BLOOD_THREADS='1', BLOOD_JOBS='1')
-    def blood(*args):
-        out, err, _ = capture(['blood', *args], cwd=project, env=env, timeout=150)
-        print(out + err, end='')
-        return out + err
+    def blood(step):
+        output = run_blood(step, cwd=project)
+        print(output, end='')
+        return output
+
     with tempfile.TemporaryDirectory() as td:
         project = Path(td) / 'nile'
         project.mkdir()
         for file in (ROOT / 'blood').glob('*.blood'):
             shutil.copyfile(file, project / file.name)
-        if not re.search(r'\bblood ' + re.escape(VERSION) + r'(?:\s|$)', blood('--version')):
+        if not re.search(r'\bblood ' + re.escape(VERSION) + r'(?:\s|$)', blood('version')):
             raise SystemExit('Expected Blood ' + VERSION)
         for command in ['check','lint','test']:
             blood(command)
-        blood(*FLAGS, '-o', 'nile.wasm')
+        blood('build')
         result = project / 'nile.wasm'
         if result.stat().st_size > 65536:
             raise SystemExit('Unexpected module size')

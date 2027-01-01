@@ -2,7 +2,7 @@ DIADOCHI · The Nile Crossing | QSOL-IMC
 Experimental adaptation. See docs/sources.json for immutable revisions.
 web/navigation.mjs is the unmodified VANILLAJS navigation module, renamed.
 web/field.mjs extracts the 2DLab route and flow functions with the terrain dependency removed.
-tools/bounded.py is the unchanged blood-labs bounded subprocess helper, used to bound build output.
+tools/bounded.py adapts blood-labs output capture for fixed Blood commands and process-group cleanup.
 All three are Apache-2.0. Upstream repository notices follow for completeness.
 Other projects named there are not necessarily included in this distribution.
 The game embeds a module compiled with Anomaly Blood 0.0.30 (docs/Blood-LICENSE).

@@ -64,6 +64,16 @@ with sync_playwright() as p:
         print(width, 'px · win, loss, undo, restart, notes, no network')
         page.close()
     page = browser.new_page(offline=True)
+    # A future scenario name may contain markup-like text. Keep it literal.
+    label = '<i>North</i> & ferry'
+    html = (Path(__file__).resolve().parents[1] / 'index.html').read_text(encoding='utf8')
+    page.set_content(html.replace("name:'North ferry'", "name:'" + label + "'"))
+    first = page.locator('#choices strong').first
+    expect(first).to_have_text(label)
+    expect(first.locator('*')).to_have_count(0)
+    print('Route label rendered as plain text')
+    page.close()
+    page = browser.new_page(offline=True)
     page.add_init_script('window.WebAssembly = undefined')
     page.goto(url)
     expect(page.locator('#title')).to_have_text('Orders unavailable')

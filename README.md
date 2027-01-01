@@ -33,10 +33,11 @@ The Nile Crossing is a playable logistics puzzle set during the wars after Alexa
 
 ## Build and verify
 
-From the repository root with Python 3.10+ and Bun (tested with 1.5.0), run the following to verify the offline edition and exercise the actual WASM.
+From the repository root with Python 3.10+, uv and Bun (tested with 1.5.0), run the following to verify the offline edition and exercise the actual WASM.
 
 ```sh
 uv run --offline --no-project python -B tools/build.py --check
+uv run --offline --no-project python -B -m unittest discover -s tests
 bun test
 ```
 
