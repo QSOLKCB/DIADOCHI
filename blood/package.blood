@@ -1,4 +1,4 @@
 Package {
     name: "nile"
-    ffi: Ffi { symbols: ["nile_replay"] }
+    ffi: Ffi { symbols: ["nile_replay", "partition_replay"] }
 }

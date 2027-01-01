@@ -1,4 +1,4 @@
-name: The Nile Crossing
+name: DIADOCHI
 on:
   push:
     branches: [main]

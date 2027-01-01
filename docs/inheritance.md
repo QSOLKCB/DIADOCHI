@@ -35,9 +35,9 @@ The number of columns, map geography, fort objective, tariffs, food costs, timed
 
 ## What owns the state
 
-The browser stores an ordered array of at most three IDs. Each preview uses a fresh candidate array. Committing appends an ID once and undo removes one. There is no save across page reloads. The turn, stocks, route payments and result come from the same pure Blood function each time.
+For The Nile Crossing, the browser stores an ordered array of at most three IDs. Each preview uses a fresh candidate array. Committing appends an ID once and undo removes one. There is no save across page reloads. The turn, stocks, route payments and result come from the same pure Blood function each time.
 
-The host calls `nile_replay(count, first, second, third) -> i32` with four i32 arguments. Unused arguments are ignored. The module has no imports. Negative results indicate an invalid count (−1), unknown route (−2), closure (−3) or insufficient silver (−4). In an accepted result, bits 0–6 store grain plus 16, 7–9 store silver, 10–12 store visited routes, 13–14 store the order count and 15–16 store the outcome (0 marching, 1 supplied, 2 stranded). The smallest possible balance is −10. Validate these bounds before extending the scenario.
+The shared module also contains [The Partition](partition.md). For this scenario the host calls `nile_replay(count, first, second, third) -> i32` with four i32 arguments. Unused arguments are ignored. The module has no imports. Negative results indicate an invalid count (−1), unknown route (−2), closure (−3) or insufficient silver (−4). In an accepted result, bits 0–6 store grain plus 16, 7–9 store silver, 10–12 store visited routes, 13–14 store the order count and 15–16 store the outcome (0 marching, 1 supplied, 2 stranded). The smallest possible balance is −10. Validate these bounds before extending the scenario.
 
 The drawing is schematic. Each crossing has a 17 × 11 grid with the same endpoints. [VANILLAJS](../web/navigation.mjs) computes the path while [2DLab](../web/field.mjs) independently measures distance on the same traversable cells. A disagreement between these costs or Blood's first-order cost stops play. Animation interpolates along a corresponding SVG path and never feeds distances back into the rules.
 

@@ -1,7 +1,18 @@
-import {createSimulation} from './simulation.mjs'
+import {createSimulation, createCampaign} from './simulation.mjs'
 import {chart} from './routes.mjs'
 
 const el = id => document.getElementById(id)
+function switchScenario() {
+  const nile = location.hash === '#nile'
+  for (const id of ['partition','campaign-footer','partition-notes']) el(id).hidden = nile
+  for (const id of ['nile','nile-footer','river-notes']) el(id).hidden = !nile
+  el('campaign-link').setAttribute('aria-current',nile ? 'false' : 'page')
+  el('nile-link').setAttribute('aria-current',nile ? 'page' : 'false')
+  document.querySelector('dialog').setAttribute('aria-labelledby',nile ? 'notes' : 'council')
+  document.title = 'DIADOCHI · ' + (nile ? 'The Nile Crossing' : 'The Partition')
+}
+window.addEventListener('hashchange',switchScenario)
+switchScenario()
 el('history').onclick = () => document.querySelector('dialog').showModal()
 
 function startGame(replay) {
@@ -135,9 +146,13 @@ function startGame(replay) {
 try {
   const bytes = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0))
   startGame(createSimulation(bytes))
+  startCampaign(createCampaign(bytes))
 } catch (error) {
   document.querySelectorAll('main button').forEach(button => {button.disabled = true})
   el('title').textContent = 'Orders unavailable'
   el('dispatch').textContent = 'Cannot start the Blood simulation. Check WebAssembly support and use an intact offline edition.'
+  el('objective').textContent = el('title').textContent
+  el('mandate').textContent = el('dispatch').textContent
+  el('order-form').hidden = true
   console.error(error)
 }

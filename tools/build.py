@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import tempfile
 
 from bounded import FLAGS, run_blood
@@ -17,7 +16,11 @@ OUTPUT = ROOT / 'index.html'
 VERSION = '0.0.30'
 
 
-def compile_module():
+def sources():
+    return {p.name: p.read_bytes() for p in sorted((ROOT / 'blood').glob('*.blood'))}
+
+
+def compile_module(snapshot):
     def blood(step):
         output = run_blood(step, cwd=project)
         print(output, end='')
@@ -26,8 +29,8 @@ def compile_module():
     with tempfile.TemporaryDirectory() as td:
         project = Path(td) / 'nile'
         project.mkdir()
-        for file in (ROOT / 'blood').glob('*.blood'):
-            shutil.copyfile(file, project / file.name)
+        for name, content in snapshot.items():
+            (project / name).write_bytes(content)
         if not re.search(r'\bblood ' + re.escape(VERSION) + r'(?:\s|$)', blood('version')):
             raise SystemExit('Expected Blood ' + VERSION)
         for command in ['check','lint','test']:
@@ -44,9 +47,9 @@ def read(path):
 
 
 def bundle(data):
-    # Only local named imports and named declarations occur in these five modules.
+    # Only local named imports and named declarations occur in the bundled modules.
     parts = []
-    for name in ['navigation','field','routes','simulation','game']:
+    for name in ['navigation','field','routes','simulation','campaign','game']:
         source = read('web/' + name + '.mjs')
         parts.append('\n'.join(line.removeprefix('export ') for line in source.splitlines()
                                if not line.startswith('import ')))
@@ -57,6 +60,8 @@ def bundle(data):
     import html
     for token, value in {
         'STYLE':read('web/style.css'), 'MAP':read('web/river.svg'),
+        'SYMBOLS':read('web/cartography.svg'),
+        'REGION':read('web/partition.svg'),
         'MODULE':base64.b64encode(data).decode('ascii'), 'SCRIPT':script,
         'CREDITS':html.escape('\n'.join(read(p) for p in ('NOTICE','LICENSE','docs/Blood-LICENSE'))),
     }.items():
@@ -67,9 +72,9 @@ def bundle(data):
     return template.encode('utf8')
 
 
-def receipt(data):
-    files = sorted((ROOT / 'blood').glob('*.blood'))
-    hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+def receipt(data, snapshot):
+    hashes = {'blood/' + name: hashlib.sha256(content).hexdigest()
+              for name, content in snapshot.items()}
     hashes['web/nile.wasm'] = hashlib.sha256(data).hexdigest()
     return (json.dumps(dict(blood=VERSION,flags=FLAGS,sha256=hashes),indent=2)+'\n').encode()
 
@@ -79,11 +84,14 @@ if __name__ == '__main__':
     parser.add_argument('--compile', action='store_true', help='Rebuild with Blood 0.0.30')
     parser.add_argument('--check', action='store_true', help='Compare without writing')
     args = parser.parse_args()
-    data = compile_module() if args.compile else BINARY.read_bytes()
+    snapshot = sources()
+    data = compile_module(snapshot) if args.compile else BINARY.read_bytes()
     record = WEB / 'build.json'
-    if not args.compile and receipt(data) != record.read_bytes():
+    if not args.compile and receipt(data, snapshot) != record.read_bytes():
         raise SystemExit('Blood sources or module changed. Run with --compile.')
-    outputs = {BINARY:data, record:receipt(data), OUTPUT:bundle(data)}
+    outputs = {BINARY:data, record:receipt(data, snapshot), OUTPUT:bundle(data)}
+    if snapshot != sources():
+        raise SystemExit('Blood sources changed during the build. Retry.')
     for path, payload in outputs.items():
         if args.check:
             if path.read_bytes() != payload:

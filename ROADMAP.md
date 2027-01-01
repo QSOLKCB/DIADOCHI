@@ -6,13 +6,25 @@
 
 Playable in [The Nile Crossing](index.html). Three orders connect an economic choice to a military outcome. Blood/WASM owns the rules. The order book supports deterministic replay and undo. An illustrated map, historical notes, independent distance checks and an offline build accompany the scenario.
 
-The next milestone should answer a question the crossing leaves open. If the army spends its last grain reaching the fort, who feeds the city next season?
+## DIA-001 — The Partition
+
+Playable in [DIADOCHI](index.html) alongside The Nile Crossing. The army starts at Babylon in summer 323 BCE. Six seasons, six cities and eight roads put a price on promises of future supplies. Deliver four city seals to the council before time runs out.
+
+- Blood/WASM resolves movement, winter costs, optional grain purchases, tax income, city gifts, starvation, victory and the deadline.
+- The regional map shows legal roads and the selected march. Field notes distinguish the historical partition from the fictional commission.
+- Undo, a browser save and a portable versioned order code reproduce the campaign from the beginning. The independent model checks every reachable history and continuation.
+- Both scenarios run offline with SVG. Browser tests record renderer evidence separately from hardware qualification.
+
+See [the campaign guide](docs/partition.md) for the economy, source and reproducible examples.
+
+## Next decision · DIA-002
+
+When an army claims a city's grain, what remains for its people? Give one town a real-time production clock, workers and a granary. Debit its stores once when the army departs, then return the balance to the next campaign season. Keep the original Partition saves reproducible.
 
 ## Planned milestones
 
 | Mission | Player decision | Playable milestone |
 | --- | --- | --- |
-| DIA-001 — The Partition | Which province can spare its grain? | Begin in Babylon. Move an army on a turn-based regional map, settle a season of income and supply, save and reproduce the next turn. |
 | DIA-002 — The Polis | Build a granary or muster troops? | Place buildings and allocate workers in a real-time settlement. Return its stocks and recruits to the campaign once. |
 | DIA-003 — The Phalanx | Hold the line or turn to protect the flank? | Command a formation in a pausable real-time engagement. Terrain, facing and cohesion affect contact. |
 | DIA-004 — The Anvil | When should the cavalry commit? | Resolve a combined-arms battle and carry survivors, losses and morale into the next campaign turn. |
