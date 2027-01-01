@@ -11,7 +11,7 @@ DIADOCHI owns the playable game, scenarios, historical interpretation, build and
 ## Change the source
 
 - Edit `blood/*.blood` for authoritative rules. Keep the browser ABI explicit and bounded. The JavaScript reference in tests is an independent oracle. Never silently replace a failed module with it.
-- Edit `web/page.html`, `web/style.css`, `web/river.svg`, `web/partition.svg`, `web/cartography.svg` and `web/*.mjs` for presentation and integration. The bundler supports single-line named imports and named exports with unique top-level names. Preserve dependency order in `tools/build.py`. The supported launch file is the generated `index.html`. The page template and source modules require the embedded WASM and map assets.
+- Edit `web/page.html`, `web/style.css`, `web/river.svg`, `web/partition.svg`, `web/polis.svg`, `web/cartography.svg` and `web/*.mjs` for presentation and integration. The bundler supports single-line named imports and named exports with unique top-level names. Preserve dependency order in `tools/build.py`. The supported launch file is the generated `index.html`. The page template and source modules require the embedded WASM and map assets.
 - Regenerate `index.html` with `uv run --offline --no-project python -B tools/build.py`. For Blood changes use `--compile` and include `web/nile.wasm` and `web/build.json` in the same change. Review the resulting hashes.
 - Keep ordered inputs sufficient to reproduce state. Frame timing, sound and animation must never decide the outcome. Support reduced motion, keyboard play and narrow screens.
 - Mark invented mechanics, disputed claims and historical evidence separately. Give book and section or a stable reference. Let choices teach consequences. Keep extended reading optional.
@@ -25,7 +25,7 @@ For UI changes run `python3 -B tests/browser.py` with local Playwright and Chrom
 
 ## Browser rendering and hardware qualification
 
-The Partition and The Nile Crossing render with SVG and the DOM. Neither scenario needs WebGL2. Keep them playable when a WebGL context is unavailable. A successful WebGL probe describes the browser and does not establish which renderer drew a particular scene.
+The Polis, The Partition and The Nile Crossing render with SVG and the DOM. Neither scenario needs WebGL2. Keep them playable when a WebGL context is unavailable. A successful WebGL probe describes the browser and does not establish which renderer drew a particular scene.
 
 1. Start with `python3 -B tests/browser.py`. The harness records Chromium, OS, requested mode, extra flags, WebGL2 availability, vendor and renderer where exposed. Preserve the JSON line with the test result. If the context is missing, still run functional checks.
 2. When a WebGL2 test needs a context, run `python3 -B tests/browser.py --renderer fallback`. This tries the default configuration first and retries a missing context in a fresh browser using `--use-gl=angle`, `--use-angle=swiftshader` and `--enable-unsafe-swiftshader`. Use `--renderer swiftshader` for an explicit software check. Confirm the reported renderer. A launch flag alone proves nothing.
@@ -35,7 +35,13 @@ The Partition and The Nile Crossing render with SVG and the DOM. Neither scenari
 
 ## The Partition
 
-- Read `docs/partition.md`. Change campaign rules in `blood/main.blood` and keep the independent test model in `tests/campaign.test.mjs`. Both scenarios share `web/nile.wasm`. Preserve the Nile export and its tests.
+- Read `docs/partition.md`. Change campaign rules in `blood/main.blood` and keep the independent test model in `tests/campaign.test.mjs`. All three scenarios share `web/nile.wasm`. Preserve the Nile export and its tests.
 - Edit `web/partition.svg` and `web/campaign.mjs` for the map and orders. Keep shared symbols in `web/cartography.svg` outside the scenario panels. Verify both scenarios after switching.
 - Version saves when the meaning of an order changes. Restore by validating and replaying from Babylon. Reject malformed codes without replacing the active campaign.
 - Run `uv run --offline --no-project python -B -m unittest discover -s tests` as well as the checks above.
+
+## The Polis
+
+- Read `docs/polis.md` before changing settlement actions, capacity or dispatch. Keep the clock and presentation in `web/polis.mjs`, the shared ABI and save validation in `web/simulation.mjs`, and settlement rules in Blood.
+- Reconstruct a dispatch from validated town orders. Never trust imported resource totals. Preserve version 1 order codes and the one-way town closure on dispatch.
+- Run `python3 -B tests/polis_browser.py` in addition to the earlier scenarios. Cover paused work, a real elapsed harvest, desktop and mobile controls, save restoration and the next march after undo.

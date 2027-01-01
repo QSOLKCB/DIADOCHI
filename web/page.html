@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIADOCHI · The Partition</title>
+<title>DIADOCHI · The Polis</title>
 <style><!--STYLE--></style>
 </head>
 <body>
@@ -15,10 +15,57 @@
     <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
     <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
   </svg>DIADOCHI</div>
-  <nav aria-label="Scenarios"><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
+  <nav aria-label="Scenarios"><a href="#polis" id="polis-link">The Polis</a><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
   <button id="history" aria-haspopup="dialog">Field notes</button>
 </div></header>
-<main class="wrap" id="partition">
+<main class="wrap" id="polis">
+  <div class="top">
+    <div><small>Babylon &nbsp; / &nbsp; Summer 323 BCE</small><h1>The Polis</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="food">4 / 8</dd></div>
+      <div><dt>Timber</dt><dd id="wood">8</dd></div>
+      <div><dt>Idle</dt><dd id="idle">1 / 4</dd></div>
+      <div><dt>Recruits</dt><dd id="troops">0 / 3</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Building plots">
+      <div class="map"><!--TOWN--></div>
+      <div class="clockbar">
+        <button id="work" disabled>Start work</button>
+        <div><label id="cycle-label" for="cycle">Harvest 0 / 12</label>
+        <progress id="cycle" max="5000" value="0"></progress></div>
+        <button id="speed" disabled>1×</button>
+      </div>
+      <div id="town-message" role="status">Enable JavaScript and WebAssembly to play.</div>
+    </section>
+    <section class="panel" aria-label="Town management">
+      <small id="town-phase">The royal levy</small>
+      <h2 id="town-heading">Supply the escort</h2>
+      <p id="town-intro">Keep six grain for Babylon. Build and staff the town, then send surplus grain and recruits to the army.</p>
+      <div id="management">
+        <label class="sr" for="plot">Selected plot</label>
+        <select id="plot" disabled></select>
+        <div id="plans"></div>
+        <div id="workplace" hidden>
+          <p id="product"></p>
+          <div class="workers"><button id="minus" aria-label="Release worker">−</button>
+          <span id="assigned"></span><button id="plus" aria-label="Assign worker">+</button></div>
+          <button id="demolish">Clear empty site</button>
+        </div>
+        <div id="yield"></div>
+      </div>
+      <div id="shipping">
+        <label for="shipment">Grain for the army</label>
+        <select id="shipment" disabled></select>
+        <button id="issue" disabled>Dispatch supplies</button>
+      </div>
+      <a id="return-army" href="#partition" hidden>Return to campaign →</a>
+      <div class="actions"><button id="town-undo" disabled>↶ Undo</button><button id="town-save" disabled>Save / Load</button><button id="town-reset" disabled>Reset town</button></div>
+    </section>
+  </div>
+</main>
+<main class="wrap" id="partition" hidden>
   <div class="top">
     <div><small id="date">Summer 323 BCE · Season 1 of 6</small><h1>The Partition</h1></div>
     <dl>
@@ -32,6 +79,7 @@
       <div class="map"><!--REGION--></div>
       <div class="legend"><span>⚑ Army</span><span>◉ Destination</span><span>✓ Seal held</span></div>
       <div id="journal" aria-live="polite"></div>
+      <div id="handoff"><span id="supply"></span> <a id="supply-link" href="#polis">Visit The Polis →</a></div>
     </section>
     <section class="panel" aria-label="Seasonal orders">
       <small id="camp">The council of Babylon</small>
@@ -77,11 +125,23 @@
     </section>
   </div>
 </main>
-<footer class="wrap" id="campaign-footer"><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
+<footer class="wrap" id="polis-footer"><small>DIA-002 &nbsp; / &nbsp; The Polis</small><span id="town-engine">Offline edition</span></footer>
+<footer class="wrap" id="campaign-footer" hidden><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
 <footer class="wrap" id="nile-footer" hidden><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
 <dialog aria-labelledby="notes">
 <form method="dialog"><button>Close ×</button></form>
-<div id="partition-notes">
+<div id="polis-notes">
+<small>Field notes · Babylon</small><h2 id="town-title">Who eats first?</h2>
+<p>After Alexander’s death in Babylon the generals divided provincial authority. In this imagined episode the escort needs provisions before leaving. The game calls this town view the Polis, the Greek term for a city-state. Babylon had its own institutions and a much older urban tradition. The stepped tower in the town view represents a ziggurat.</p>
+<h3>Twelve harvests</h3>
+<p>Select a plot on the map or in the list. Build with timber and assign up to two of the four workers per workplace. A granary adds eight spaces immediately, up to 24. Empty buildings can be cleared without a refund.</p>
+<p>Start work to harvest every five seconds. Farmers gather one grain each and woodcutters one timber each. Households take one grain if available. Each trainer then spends two grain to muster a scout, up to three. Excess beyond storage is lost. Pause to plan or advance at 3× speed.</p>
+<h3>One dispatch</h3>
+<p>Send up to six surplus grain and every recruit while keeping six grain in town. Each recruit scouts one of the opening marches, saving one grain. Dispatch ends this visit. Undoing a march never issues the cargo again. If you cannot supply the escort, undo a harvest or reset the town.</p>
+<p>Save / Load records completed harvests and orders. Switching views pauses production. Choose The Partition directly to play the original campaign without a levy.</p>
+<p>The plots, quotas, timetable and scout benefits are invented. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18A%2A.html#3" target="_blank" rel="noopener noreferrer">Diodorus on the division of the empire</a> · <a href="https://www.worldhistory.org/Polis/" target="_blank" rel="noopener noreferrer">Greek city-states</a> · <a href="https://www.worldhistory.org/babylon/" target="_blank" rel="noopener noreferrer">Babylon</a> · online</p>
+</div>
+<div id="partition-notes" hidden>
 <small>Field notes · Babylon</small><h2 id="council">Who governs the empire?</h2>
 <p>Alexander died at Babylon in 323 BCE. His generals divided responsibility for the provinces, called satrapies. Perdiccas held the regency, while Ptolemy received Egypt. A title in Babylon was one thing. Getting distant governors to cooperate was another.</p>
 <h3>Your commission</h3>
@@ -104,11 +164,11 @@
 </dialog>
 <dialog id="archive" aria-labelledby="archive-title">
 <form method="dialog"><button>Close ×</button></form>
-<small>The Partition</small><h2 id="archive-title">Campaign records</h2>
+<small>Babylon · Town and army</small><h2 id="archive-title">Campaign records</h2>
 <p>Save one campaign in this browser or copy the current code below to keep it elsewhere. Loading replaces the active campaign.</p>
 <div class="actions"><button id="write">Save in browser</button><button id="read">Load browser save</button></div>
 <label for="code">Campaign code</label>
-<textarea id="code" rows="4" maxlength="256" spellcheck="false"></textarea>
+<textarea id="code" rows="4" maxlength="1024" spellcheck="false"></textarea>
 <button id="restore">Load code</button><p role="status" id="message"></p>
 </dialog>
 <script type="module">

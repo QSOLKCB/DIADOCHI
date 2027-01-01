@@ -2,6 +2,10 @@
 
 You are carrying orders from Babylon after Alexander's death. Five other cities can pledge support. Bring four seals home by autumn 322 BCE. The escort starts with 11 grain and 2 silver. The council accepts a return on the last season.
 
+## Arriving from The Polis
+
+The original start and version 1 saves retain 11 grain, 2 silver and no scouts. If you dispatch a levy from [The Polis](polis.md), its grain is added once to those 11. Each recruit saves one grain on one of the first marches, including winter and desert routes. The forecast includes that discount. The town balance remains visible in both views. Restarting the campaign also starts a fresh town.
+
 ## The roads
 
 | ID | City | Connected cities | First gift in grain / silver |

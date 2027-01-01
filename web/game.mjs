@@ -1,16 +1,24 @@
 import {startCampaign} from './campaign.mjs'
-import {createSimulation, createCampaign} from './simulation.mjs'
+import {createSimulation, createCampaign, createPolis} from './simulation.mjs'
 import {chart} from './routes.mjs'
 
 const el = id => document.getElementById(id)
 function switchScenario() {
-  const nile = location.hash === '#nile'
-  for (const id of ['partition','campaign-footer','partition-notes']) el(id).hidden = nile
-  for (const id of ['nile','nile-footer','river-notes']) el(id).hidden = !nile
-  el('campaign-link').setAttribute('aria-current',nile ? 'false' : 'page')
-  el('nile-link').setAttribute('aria-current',nile ? 'page' : 'false')
-  document.querySelector('dialog').setAttribute('aria-labelledby',nile ? 'notes' : 'council')
-  document.title = 'DIADOCHI · ' + (nile ? 'The Nile Crossing' : 'The Partition')
+  const selected = location.hash === '#nile' ? 'nile' : location.hash === '#partition' ? 'partition' : 'polis'
+  for (const [id,link,footer,notes,label,name] of [
+    ['polis','polis-link','polis-footer','polis-notes','town-title','The Polis'],
+    ['partition','campaign-link','campaign-footer','partition-notes','council','The Partition'],
+    ['nile','nile-link','nile-footer','river-notes','notes','The Nile Crossing']
+  ]) {
+    const active = selected === id
+    for (const key of [id,footer,notes]) el(key).hidden = !active
+    el(link).setAttribute('aria-current',active ? 'page' : 'false')
+    if (active) {
+      document.querySelector('dialog').setAttribute('aria-labelledby',label)
+      document.title = 'DIADOCHI · ' + name
+    }
+  }
+  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',switchScenario)
 switchScenario()
@@ -147,7 +155,7 @@ function startGame(replay) {
 try {
   const bytes = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0))
   startGame(createSimulation(bytes))
-  startCampaign(createCampaign(bytes))
+  startCampaign(createCampaign(bytes),createPolis(bytes))
 } catch (error) {
   document.querySelectorAll('main button').forEach(button => {button.disabled = true})
   el('title').textContent = 'Orders unavailable'
@@ -155,5 +163,6 @@ try {
   el('objective').textContent = el('title').textContent
   el('mandate').textContent = el('dispatch').textContent
   el('order-form').hidden = true
+  el('town-message').textContent = el('dispatch').textContent
   console.error(error)
 }

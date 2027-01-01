@@ -8,24 +8,32 @@ Playable in [The Nile Crossing](index.html). Three orders connect an economic ch
 
 ## DIA-001 — The Partition
 
-Playable in [DIADOCHI](index.html) alongside The Nile Crossing. The army starts at Babylon in summer 323 BCE. Six seasons, six cities and eight roads put a price on promises of future supplies. Deliver four city seals to the council before time runs out.
+Playable in [DIADOCHI](index.html#partition) alongside The Nile Crossing. The army starts at Babylon in summer 323 BCE. Six seasons, six cities and eight roads put a price on promises of future supplies. Deliver four city seals to the council before time runs out.
 
 - Blood/WASM resolves movement, winter costs, optional grain purchases, tax income, city gifts, starvation, victory and the deadline.
 - The regional map shows legal roads and the selected march. Field notes distinguish the historical partition from the fictional commission.
 - Undo, a browser save and a portable versioned order code reproduce the campaign from the beginning. The independent model checks every reachable history and continuation.
-- Both scenarios run offline with SVG. Browser tests record renderer evidence separately from hardware qualification.
+- All scenarios run offline with SVG. Browser tests record renderer evidence separately from hardware qualification.
 
 See [the campaign guide](docs/partition.md) for the economy, source and reproducible examples.
 
-## Next decision · DIA-002
+## DIA-002 — The Polis
 
-When an army claims a city's grain, what remains for its people? Give one town a real-time production clock, workers and a granary. Debit its stores once when the army departs, then return the balance to the next campaign season. Keep the original Partition saves reproducible.
+[The Polis](index.html) opens in Babylon before the escort’s first march. A governor has twelve real-time harvests to supply the escort while keeping at least six grain for the town.
+
+- Build farms, timber yards, granaries and drill yards across six plots. Assign four workers and watch production at normal or triple speed. Pause to plan.
+- Blood/WASM settles food, timber, capacity, training and the reserve. A single dispatch closes the visit and carries up to six grain and three recruits into the campaign.
+- The town retains its balance. Replaying, reloading and undoing marches cannot repeat the transfer. New saves replay the town and the campaign together. Existing campaign codes keep the original economy.
+- The [settlement guide](docs/polis.md) includes a worked example, the replay contract and verification steps.
+
+## Next decision · DIA-003 — The Phalanx
+
+Should the escort hold a narrow crossing or turn to meet a threat on the flank? Start with one small pausable field engagement. Give facing, cohesion and terrain visible consequences, then replay the same orders at different viewing speeds. Keep army losses and campaign settlement for The Anvil.
 
 ## Planned milestones
 
 | Mission | Player decision | Playable milestone |
 | --- | --- | --- |
-| DIA-002 — The Polis | Build a granary or muster troops? | Place buildings and allocate workers in a real-time settlement. Return its stocks and recruits to the campaign once. |
 | DIA-003 — The Phalanx | Hold the line or turn to protect the flank? | Command a formation in a pausable real-time engagement. Terrain, facing and cohesion affect contact. |
 | DIA-004 — The Anvil | When should the cavalry commit? | Resolve a combined-arms battle and carry survivors, losses and morale into the next campaign turn. |
 | DIA-005 — The Besieger | Assault the walls or wait out the defenders? | Resolve a siege using stores, engineers, relief forces and the cost of another season. |

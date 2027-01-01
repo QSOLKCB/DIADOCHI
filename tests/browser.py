@@ -3,7 +3,8 @@ from pathlib import Path
 from renderer import launch
 from playwright.sync_api import sync_playwright, expect
 
-url = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
+root = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
+url = root + '#partition'
 with sync_playwright() as p:
     browser = launch(p)
     for width in (1360, 390, 320):
@@ -139,7 +140,7 @@ with sync_playwright() as p:
         expect_screen('The vanguard',56,6,0)
         loc('#campaign-link').click()
         campaign('The council agrees',1,8)
-        assert requests == [url,url], requests
+        assert [u.split('#')[0] for u in requests] == [root,root], requests
         assert not errors, errors
         print(width, 'px · both scenarios, saves, endings, undo, notes, no network')
         context.close()

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIADOCHI · The Partition</title>
+<title>DIADOCHI · The Polis</title>
 <style>:root {color-scheme:dark; --gold:#e6bf78; --ivory:#fff1d5; --dim:#bdc7c0; --rule:#ad99644d; --serif:Georgia,'Times New Roman',serif}
 * {box-sizing:border-box}
 body {margin:0; background:radial-gradient(ellipse at 26% 50%,#20393a 0%,#0e232a 54%,#09171e 86%); min-height:100vh; color:var(--ivory); font:15px/1.45 system-ui,sans-serif}
@@ -140,6 +140,78 @@ select {font:20px var(--serif)}
   #towns text {font-size:27px}
   #partition h2 {font-size:25px}
 }
+
+/* The Polis */
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#polis .panel {padding:18px}
+#polis h2 {font-size:29px;margin-bottom:8px}
+#town-intro {font-size:14px;margin:0 0 10px}
+#polis select {font-size:18px;margin:0 0 9px;padding:8px}
+#lots > g {cursor:pointer}
+#lots .site {fill:#cf9d5c;fill-opacity:.68;stroke:#745029;stroke-width:2;stroke-dasharray:8 5}
+#lots .farm .site {fill:#879646}
+#lots .yard .site {fill:#a59453}
+#lots .drill .site,#lots .granary .site {fill:#d29355}
+#lots > g[aria-pressed=true] .site,#lots > g:hover .site {fill:#ffdc92;fill-opacity:.87;stroke:#9e321b;stroke-width:4;stroke-dasharray:none}
+#lots > g:focus-visible .site {stroke:#073845;stroke-width:6;stroke-dasharray:none}
+#lots rect {fill:#193239;stroke:#ffe3ab;stroke-width:2}
+#lots [aria-pressed=true] rect {fill:#962f1b}
+#lots text {font:600 17px system-ui,sans-serif;fill:#fff1d5;pointer-events:none}
+#lots .building {pointer-events:none}
+.clockbar,.workers {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.clockbar {margin:14px 0 8px}
+.clockbar div {flex:1}
+.clockbar label,#shipping label {display:block;font-size:13px;color:var(--gold);margin-bottom:4px}
+.clockbar button,.workers button,#demolish {border-color:var(--rule)}
+.clockbar button {min-width:60px}
+progress {display:block;width:100%;height:9px;accent-color:#e6be73}
+#town-message,#handoff {color:var(--dim);font-size:14px;padding:10px 0;border-top:1px solid var(--rule)}
+#plans {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#plans button {border-color:#78888991;padding:7px;text-align:left;background:#142f35}
+#plans button:hover:enabled {border-color:var(--gold);background:#253e40}
+#plans strong {display:block;font:19px var(--serif);color:var(--ivory)}
+#plans span {font-size:13px}
+#plans button:disabled strong {color:var(--dim)}
+#plans button:disabled {opacity:.72}
+#workplace {padding:0 0 5px}
+#product {color:var(--gold);margin:6px 0}
+#demolish {min-height:32px;padding:4px 10px;font-size:13px;margin-top:7px}
+.workers button {font-size:22px;padding:1px 14px}
+#yield {margin:10px 0;padding:9px 0;border-block:1px solid var(--rule);font-size:13px;color:var(--dim)}
+#shipping {margin-top:auto}
+#issue,#work:enabled,#return-army {width:100%;background:linear-gradient(110deg,#ffdf97,#deb066);color:#212e2d;font:600 18px var(--serif);padding:12px 6px;text-align:center}
+#return-army {text-decoration:none;border-radius:3px}
+#work:enabled {width:125px}
+#issue:disabled {background:#243a40;color:#bbc7c4}
+#issue:enabled:hover,#work:enabled:hover {filter:brightness(1.1)}
+#polis .actions button {padding:6px 4px}
+@media(max-width:940px) {
+  #polis .panel {padding:12px}
+  #polis dl div {min-width:70px;padding:0 8px}
+  #plans strong {font-size:17px}
+}
+@media(max-width:760px) {
+  nav {gap:4px;font-size:clamp(12px,3.6vw,15px)}
+  #polis dd {font-size:21px}
+  #polis dl div {min-width:0;padding:0 3px}
+  .clockbar {gap:6px}
+  .clockbar label {font-size:11px}
+  .clockbar button {padding:5px;min-width:41px}
+  #work:enabled {width:90px;font-size:15px;padding:7px 2px}
+  #lots text {font-size:20px}
+  #polis .top {margin-bottom:10px}
+  #town-message {font-size:13px}
+}
+.crew {pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+  .working .crew {animation:work-row 4s ease-in-out infinite alternate}
+  .working .crew + .crew {animation-delay:-3s}
+  @keyframes work-row {
+    0%,10% {transform:translate(0,0)}
+    45%,60% {transform:translate(17px,-8px)}
+    95%,100% {transform:translate(32px,-15px)}
+  }
+}
 </style>
 </head>
 <body>
@@ -193,10 +265,184 @@ select {font:20px var(--serif)}
     <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
     <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
   </svg>DIADOCHI</div>
-  <nav aria-label="Scenarios"><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
+  <nav aria-label="Scenarios"><a href="#polis" id="polis-link">The Polis</a><a href="#partition" id="campaign-link">The Partition</a><a href="#nile" id="nile-link">The Nile Crossing</a></nav>
   <button id="history" aria-haspopup="dialog">Field notes</button>
 </div></header>
-<main class="wrap" id="partition">
+<main class="wrap" id="polis">
+  <div class="top">
+    <div><small>Babylon &nbsp; / &nbsp; Summer 323 BCE</small><h1>The Polis</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="food">4 / 8</dd></div>
+      <div><dt>Timber</dt><dd id="wood">8</dd></div>
+      <div><dt>Idle</dt><dd id="idle">1 / 4</dd></div>
+      <div><dt>Recruits</dt><dd id="troops">0 / 3</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Building plots">
+      <div class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" role="group" aria-labelledby="polis-map-title">
+<title id="polis-map-title">The six building plots of Babylon beside the Euphrates</title>
+<defs>
+  <linearGradient id="clay" x2="0.4" y2="1"><stop stop-color="#dab17c"/><stop offset="1" stop-color="#f1ce8f"/></linearGradient>
+  <pattern id="stubble" width="40" height="22" patternUnits="userSpaceOnUse">
+    <path d="M4 3l3 1M22 12l5-2M24 14l2-1M3 19h2" fill="none" stroke="#a87541" stroke-width="1.4" opacity=".38"/>
+  </pattern>
+  <path id="canal" d="M-20 32Q64 120 29 213T93 348L312 450Q418 484 509 456T810 428L870 467" fill="none"/>
+  <g id="house">
+    <path d="M-27 0L-5-12L36 3L7 19Z" fill="#825328" opacity=".55"/>
+    <path d="M-19-17L18-15V5L0 14L-19 5Z" fill="#97512d"/>
+    <path d="M-19-16L0-7V14L-19 5Z" fill="#da9048"/>
+    <path d="M-20-17L-2-26L20-16L0-6Z" fill="#ffe1a2"/>
+    <path d="M-13-16L-2-22L13-16L0-10Z" fill="#c78647"/>
+    <path d="M-12 8V-3L-6 0V11ZM6-4L11-6V0L6 2Z" fill="#64331f"/>
+  </g>
+  <g id="district">
+    <use href="#house" x="-22" y="-24"/><use href="#house" x="20" y="-24"/>
+    <use href="#house" x="-43" y="-8"/><use href="#house"/><use href="#house" x="42" y="-5"/>
+    <use href="#house" x="-18" y="14"/><use href="#house" x="22" y="15"/>
+  </g>
+  <g id="terrace">
+    <path d="M-78-10L79-10V8L1 47L-78 9Z" fill="#864326" stroke="#754926"/>
+    <path d="M-78-11L0 27V47L-78 9Z" fill="#ca7c37"/>
+    <path d="M-78-10L0-48L79-10L0 28Z" fill="#ffe0a3"/>
+    <path d="M-77-7L0 31L78-7" fill="none" stroke="#864326" stroke-width="3"/>
+    <path d="M-63 3l4 2m7 3l4 2m8 4l4 2m8 4l4 2m7 3l4 2M12 27l4-2m8-4l4-2m8-4l4-2m8-4l4-2m8-4l4-2" stroke="#502d1a" stroke-width="9"/>
+  </g>
+  <g id="gatehouse">
+    <path d="M-29-14V11L0 25L28 11V-14Z" fill="#78412c"/>
+    <path d="M-29-14L0 0V25L-29 11Z" fill="#307487"/>
+    <path d="M-29-14L0-28L28-14L0 0Z" fill="#f3c882"/>
+    <use href="#tower" x="-23" y="-9"/><use href="#tower" x="22" y="-9"/>
+    <path d="M-11 20V8Q-11-4-2 6V24Z" fill="#482d21"/>
+  </g>
+  <g id="ear" stroke="#fff2a1" stroke-width="1.6" fill="none"><path d="M0 4V-9M0-3L-4-7M0 0L4-5"/></g>
+  <g id="grainrow">
+    <path d="M-8 1l89-34" stroke="#ba842b" stroke-width="8"/>
+    <path d="M-6-2l85-34" stroke="#fed46b" stroke-width="6"/>
+    <use href="#ear"/><use href="#ear" x="12" y="-5"/><use href="#ear" x="24" y="-10"/>
+    <use href="#ear" x="36" y="-15"/><use href="#ear" x="48" y="-20"/><use href="#ear" x="60" y="-25"/><use href="#ear" x="72" y="-30"/>
+  </g>
+  <g id="lot1">
+    <path d="M-109 0L-10-43L97 3L-2 47Z" fill="#768142" stroke="#475c38" stroke-width="3"/>
+    <use href="#grainrow" x="-88" y="0"/><use href="#grainrow" x="-71" y="8"/>
+    <use href="#grainrow" x="-54" y="16"/><use href="#grainrow" x="-37" y="24"/>
+    <use href="#grainrow" x="-20" y="32"/><use href="#grainrow" x="-3" y="40"/>
+    <use href="#house" x="54" y="-10"/><use href="#palm" transform="translate(84 -16) scale(1.35)"/>
+  </g>
+  <g id="logs">
+    <path d="M-19 1L18-15M-10 6L27-10M-15-5L22-21" stroke="#78452a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-19 1L-18 1M-10 6L-9 6M-15-5L-14-5" stroke="#ffd38a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g id="lot2">
+    <use href="#grove" transform="translate(26 -20) scale(1.9)"/>
+    <use href="#house" transform="translate(-38 -5) scale(1.6)"/>
+    <use href="#logs" x="6" y="23"/><use href="#logs" x="56" y="5"/>
+    <path d="M-24 17L-22 35H-11L-9 16Z" fill="#804822"/><ellipse cx="-16" cy="17" rx="9" ry="4" fill="#ffe099"/>
+    <path d="M-16 16l12-23" stroke="#62331d" stroke-width="4"/><path d="M-14-4l17 7L-2 9L-16 4Z" fill="#496366"/>
+  </g>
+  <g id="silo">
+    <path d="M-22-30H22V4Q0 19-22 4Z" fill="#b57233" stroke="#764123" stroke-width="2"/>
+    <path d="M-20-28H5V9Q-14 10-20 3Z" fill="#efb960"/>
+    <path d="M-25-27Q0-69 25-27Q0-13-25-27Z" fill="#fae29a" stroke="#9f5a26" stroke-width="2"/>
+    <path d="M-8 9V-4Q-4-12 1-4V10" fill="#673b24"/>
+    <path d="M-22-13Q0-2 22-13" stroke="#784224" stroke-width="3" fill="none"/>
+  </g>
+  <g id="lot3"><use href="#silo" y="-15"/><use href="#silo" x="-37" y="7"/><use href="#silo" x="26" y="14"/><use href="#ear" x="-3" y="24"/></g>
+  <g id="lot4">
+    <use href="#tent" x="5" y="-17"/><use href="#tent" x="49" y="4"/><use href="#tent" x="-44" y="4"/>
+    <path d="M-28 22L-15-14M-15 25L-2-11M-2 27L11-9M35-18V-58" stroke="#55331f" stroke-width="3"/>
+    <path d="M35-58L67-50L35-42Z" fill="#962e21"/>
+    <circle cx="5" cy="14" r="14" fill="#943621" stroke="#ffdf8d" stroke-width="4"/><circle cx="5" cy="14" r="5" fill="#ffdf8d"/>
+  </g>
+  <g id="citizen">
+    <ellipse cx="3" cy="1" rx="9" ry="3" fill="#663810" opacity=".48"/>
+    <path d="M-3-9L-4 0M3-9L5-1" stroke="#442d22" stroke-width="3"/>
+    <path d="M-6-14L-2-19L4-19L7-6H-7Z" fill="#f8eed3" stroke="#743c1a"/>
+    <path d="M-6-14L3-10L11-16" stroke="#a64f2a" stroke-width="3" fill="none"/>
+    <path d="M9-25L12-3" stroke="#552f15" stroke-width="2"/>
+    <circle cy="-23" r="4.5" fill="#b36233" stroke="#61301e"/>
+    <path d="M-9-24L-3-30H3L9-24Z" fill="#ffce66" stroke="#61301e"/>
+  </g>
+  <g id="lot0" stroke="#725333" stroke-width="4" stroke-linecap="round"><path d="M-12-5H12M0-17V7"/></g>
+  <path id="lotShape" d="M-136 0L0-61L136 0L0 61Z"/>
+</defs>
+<rect width="820" height="480" fill="url(#clay)"/>
+<rect width="820" height="480" fill="url(#stubble)"/>
+<use href="#canal" stroke="#8a9f58" stroke-width="120"/>
+<use href="#canal" stroke="url(#plots)" stroke-width="105"/>
+<use href="#canal" stroke="#efd398" stroke-width="75"/>
+<use href="#canal" stroke="#355f62" stroke-width="68"/>
+<use href="#canal" stroke="url(#water)" stroke-width="62"/>
+<use href="#canal" stroke="url(#foam)" stroke-width="60"/>
+<use href="#sail" x="40" y="154"/><use href="#sail" x="150" y="375"/><use href="#sail" x="605" y="423"/>
+<use href="#grove" x="259" y="391"/><use href="#grove" x="58" y="301"/><use href="#grove" x="384" y="416"/>
+<use href="#grove" x="734" y="372"/><use href="#grove" x="757" y="389"/>
+<path d="M233 10L820 280M82 179L608 425M125 350L718 72M700 369L288 168" fill="none" stroke="#ad713b" stroke-width="16" opacity=".4"/>
+<path d="M233 10L820 280M82 179L608 425M125 350L718 72M700 369L288 168" fill="none" stroke="#f7d99c" stroke-width="11"/>
+<g transform="translate(155 80) scale(.86)">
+  <use href="#terrace"/><use href="#terrace" transform="translate(0 -23) scale(.75)"/>
+  <use href="#terrace" transform="translate(0 -43) scale(.49)"/>
+  <use href="#house" y="-62"/>
+  <path d="M-12-25L-56 34L-39 42L0-19" fill="#f6c985" stroke="#7b4727" stroke-width="2"/>
+</g>
+<use href="#grove" x="101" y="126"/><use href="#grove" x="238" y="57"/>
+<use href="#district" x="378" y="19"/><use href="#district" x="496" y="57"/>
+<use href="#district" x="604" y="102"/><use href="#district" x="699" y="141"/>
+<use href="#district" x="778" y="193"/><use href="#district" x="785" y="97"/>
+<use href="#grove" x="592" y="45"/><use href="#grove" x="720" y="91"/>
+<path d="M470 -12L840 162" stroke="#834724" stroke-width="24"/>
+<path d="M470 -19L840 155" stroke="#edb265" stroke-width="13"/>
+<path d="M470 -22L840 152" stroke="#ac612c" stroke-width="7" stroke-dasharray="9 6"/>
+<use href="#gatehouse" x="566" y="32"/><use href="#gatehouse" x="683" y="86"/><use href="#gatehouse" x="790" y="137"/>
+<path d="M481 482L707 389L822 400V482Z" fill="url(#plots)" opacity=".33"/>
+<use href="#district" x="740" y="463"/><use href="#grove" x="635" y="460"/>
+<use href="#grove" x="85" y="264"/><use href="#palm" x="94" y="239"/>
+<use href="#grove" x="678" y="343"/><use href="#grove" x="780" y="294"/>
+<use href="#tent" x="596" y="386"/><use href="#tent" x="636" y="374"/>
+<text transform="translate(207 424) rotate(24)" text-anchor="middle" fill="#ffedc8" font-size="17" letter-spacing="3" font-family="Georgia,serif" font-style="italic">Euphrates</text>
+<rect width="820" height="480" filter="url(#paper)" opacity=".12" pointer-events="none"/>
+<g id="lots">
+  <g transform="translate(327 121)"/><g transform="translate(483 194)"/><g transform="translate(639 267)"/>
+  <g transform="translate(175 193)"/><g transform="translate(331 266)"/><g transform="translate(487 339)"/>
+</g>
+<g fill="none" stroke="#724926" pointer-events="none"><rect x="6" y="6" width="808" height="468" stroke-width="2"/><rect x="11" y="11" width="798" height="458"/></g>
+</svg>
+</div>
+      <div class="clockbar">
+        <button id="work" disabled>Start work</button>
+        <div><label id="cycle-label" for="cycle">Harvest 0 / 12</label>
+        <progress id="cycle" max="5000" value="0"></progress></div>
+        <button id="speed" disabled>1×</button>
+      </div>
+      <div id="town-message" role="status">Enable JavaScript and WebAssembly to play.</div>
+    </section>
+    <section class="panel" aria-label="Town management">
+      <small id="town-phase">The royal levy</small>
+      <h2 id="town-heading">Supply the escort</h2>
+      <p id="town-intro">Keep six grain for Babylon. Build and staff the town, then send surplus grain and recruits to the army.</p>
+      <div id="management">
+        <label class="sr" for="plot">Selected plot</label>
+        <select id="plot" disabled></select>
+        <div id="plans"></div>
+        <div id="workplace" hidden>
+          <p id="product"></p>
+          <div class="workers"><button id="minus" aria-label="Release worker">−</button>
+          <span id="assigned"></span><button id="plus" aria-label="Assign worker">+</button></div>
+          <button id="demolish">Clear empty site</button>
+        </div>
+        <div id="yield"></div>
+      </div>
+      <div id="shipping">
+        <label for="shipment">Grain for the army</label>
+        <select id="shipment" disabled></select>
+        <button id="issue" disabled>Dispatch supplies</button>
+      </div>
+      <a id="return-army" href="#partition" hidden>Return to campaign →</a>
+      <div class="actions"><button id="town-undo" disabled>↶ Undo</button><button id="town-save" disabled>Save / Load</button><button id="town-reset" disabled>Reset town</button></div>
+    </section>
+  </div>
+</main>
+<main class="wrap" id="partition" hidden>
   <div class="top">
     <div><small id="date">Summer 323 BCE · Season 1 of 6</small><h1>The Partition</h1></div>
     <dl>
@@ -312,6 +558,7 @@ select {font:20px var(--serif)}
 </div>
       <div class="legend"><span>⚑ Army</span><span>◉ Destination</span><span>✓ Seal held</span></div>
       <div id="journal" aria-live="polite"></div>
+      <div id="handoff"><span id="supply"></span> <a id="supply-link" href="#polis">Visit The Polis →</a></div>
     </section>
     <section class="panel" aria-label="Seasonal orders">
       <small id="camp">The council of Babylon</small>
@@ -422,11 +669,23 @@ select {font:20px var(--serif)}
     </section>
   </div>
 </main>
-<footer class="wrap" id="campaign-footer"><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
+<footer class="wrap" id="polis-footer"><small>DIA-002 &nbsp; / &nbsp; The Polis</small><span id="town-engine">Offline edition</span></footer>
+<footer class="wrap" id="campaign-footer" hidden><small>DIA-001 &nbsp; / &nbsp; The Partition</small><span id="campaign-engine">Offline edition</span></footer>
 <footer class="wrap" id="nile-footer" hidden><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
 <dialog aria-labelledby="notes">
 <form method="dialog"><button>Close ×</button></form>
-<div id="partition-notes">
+<div id="polis-notes">
+<small>Field notes · Babylon</small><h2 id="town-title">Who eats first?</h2>
+<p>After Alexander’s death in Babylon the generals divided provincial authority. In this imagined episode the escort needs provisions before leaving. The game calls this town view the Polis, the Greek term for a city-state. Babylon had its own institutions and a much older urban tradition. The stepped tower in the town view represents a ziggurat.</p>
+<h3>Twelve harvests</h3>
+<p>Select a plot on the map or in the list. Build with timber and assign up to two of the four workers per workplace. A granary adds eight spaces immediately, up to 24. Empty buildings can be cleared without a refund.</p>
+<p>Start work to harvest every five seconds. Farmers gather one grain each and woodcutters one timber each. Households take one grain if available. Each trainer then spends two grain to muster a scout, up to three. Excess beyond storage is lost. Pause to plan or advance at 3× speed.</p>
+<h3>One dispatch</h3>
+<p>Send up to six surplus grain and every recruit while keeping six grain in town. Each recruit scouts one of the opening marches, saving one grain. Dispatch ends this visit. Undoing a march never issues the cargo again. If you cannot supply the escort, undo a harvest or reset the town.</p>
+<p>Save / Load records completed harvests and orders. Switching views pauses production. Choose The Partition directly to play the original campaign without a levy.</p>
+<p>The plots, quotas, timetable and scout benefits are invented. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18A%2A.html#3" target="_blank" rel="noopener noreferrer">Diodorus on the division of the empire</a> · <a href="https://www.worldhistory.org/Polis/" target="_blank" rel="noopener noreferrer">Greek city-states</a> · <a href="https://www.worldhistory.org/babylon/" target="_blank" rel="noopener noreferrer">Babylon</a> · online</p>
+</div>
+<div id="partition-notes" hidden>
 <small>Field notes · Babylon</small><h2 id="council">Who governs the empire?</h2>
 <p>Alexander died at Babylon in 323 BCE. His generals divided responsibility for the provinces, called satrapies. Perdiccas held the regency, while Ptolemy received Egypt. A title in Babylon was one thing. Getting distant governors to cooperate was another.</p>
 <h3>Your commission</h3>
@@ -445,7 +704,7 @@ select {font:20px var(--serif)}
 <p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18B%2A.html#34" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.34–36</a><br>
 <a href="https://www.worldhistory.org/Wars_of_the_Diadochi/" target="_blank" rel="noopener noreferrer">Donald L. Wasson, Wars of the Diadochi</a></p>
 </div>
-<details><summary>Credits and licences</summary><pre>DIADOCHI · The Partition and The Nile Crossing | QSOL-IMC
+<details><summary>Credits and licences</summary><pre>DIADOCHI · The Polis, The Partition and The Nile Crossing | QSOL-IMC
 Experimental adaptation. See docs/sources.json for immutable revisions.
 web/navigation.mjs is the unmodified VANILLAJS navigation module, renamed.
 web/field.mjs extracts the 2DLab route and flow functions with the terrain dependency removed.
@@ -968,15 +1227,15 @@ SOFTWARE.
 </dialog>
 <dialog id="archive" aria-labelledby="archive-title">
 <form method="dialog"><button>Close ×</button></form>
-<small>The Partition</small><h2 id="archive-title">Campaign records</h2>
+<small>Babylon · Town and army</small><h2 id="archive-title">Campaign records</h2>
 <p>Save one campaign in this browser or copy the current code below to keep it elsewhere. Loading replaces the active campaign.</p>
 <div class="actions"><button id="write">Save in browser</button><button id="read">Load browser save</button></div>
 <label for="code">Campaign code</label>
-<textarea id="code" rows="4" maxlength="256" spellcheck="false"></textarea>
+<textarea id="code" rows="4" maxlength="1024" spellcheck="false"></textarea>
 <button id="restore">Load code</button><p role="status" id="message"></p>
 </dialog>
 <script type="module">
-const wasmBase64='AGFzbQEAAAABGgVgAABgAAF/YAF/AGAEf39/fwF/YAJ/fwF/AwYFAAECAwQEBQFwAQEBBQMBABEGCQF/AUGAgMAACwdXBQZtZW1vcnkCABFfX3dhc21fY2FsbF9jdG9ycwAAFV9fYmxvb2RfbGFzdF90cmFwX3B0cgABC25pbGVfcmVwbGF5AAMQcGFydGl0aW9uX3JlcGxheQAECoIKBQIACwcAQYCAwAALNABBAEEBNgKAgEBBACAANgKEgEBBAEHn1J/BBDYCiIBAQQBBADYCjIBAQQBBAjYCkIBAAAuIAwEFfwJAIABBA00NAEF/DwsCQAJAAkAgAA0AQQAhAUE4IQRBgAYhAgwBC0F+IQUgAUECSw0BQSpBJEEiIAEbIAFBAUYiBhshBEEBQQZBBCABGyAGGyEHQQEgAXQhBgJAAkACQCAAQQFGDQAgAkECSw0EQWwhAUEAIQhBfSEFAkACQCACDgMAAQYBC0FqIQFBAiEICyACQQFGIQUCQEEBIAJ0IgIgBnENAAJAIAdBBSAIIAUbIghPDQBBfA8LIAIgBnIhBiAHIAhrIQcLQXIgASAFGyAEaiEEIABBAkYNAEF+IQUgA0ECSw0EQWwhAUEAIQJBfSEFAkACQCADDgIABgELQWohAUECIQILQQEgA3QiBSAGcQ0CIAcgAk4NAUF8DwsgBkEKdCAHQQd0ciECIABBA0ZBD3QhAQwCCyAFIAZyIQYgByACayEHC0GAgAQgAEEDRkEPdCABIARqIgRBAEgbIQEgBkEKdCAHQQd0ciECCyACIABBDXRyIARBEGpyIAFyIQULIAULtQYBCX9BfyECAkACQCAAQQZLDQBBACEDIAFBAEgNAAJAAkAgAA0AQQshBEGAAiEFQQAhBkEAIQdBACEAQQAhCAwBC0ELIQRBACEHQQAhA0EAIQJBACEIQQAhCUECIQoDQCADIQUCQCACRQ0AQXsPCwJAIAFBB3EiA0EFTQ0AQX4PCwJAAkAgBQ0AQQAhBiADQQVHDQELIANBAEcgBUEESnIhBgtBfSECIAUgA0YNAgJAIAYgAyAFQQFqR3FBAUcNACAFIANBAWpHDQMLAkACQAJAAkACQCABQQhxDQAgBCECDAELAkAgCkEDTg0AQXwPCyAEQQRqIgIgBEgNASAKQX1qIQoLQQdBBCAHQQJGGyEGAkACQCAFQQRHDQAgAw4GAwQEBAEDBAsgA0EERw0DCyAGQQJqIgQgBiAEIAUbIAVBBUYbIQYMAgtB/wAQAgALIAZBAmohBgsCQAJAAkAgBkEASiACIAZrIgQgAkhHDQACQCAEQQBODQBBAiECIAUhAwwDCyAKQQFqIgUgCk4NAUHFARACAAtBtQEQAgALAkACQAJAAkACQAJAIANFDQBBASADdCIKIAlxRQ0BCwJAIAMNACAIQQNKDQILIAUhCgwECwJAAkACQAJAAkAgCEEBaiICIAhIDQAgCiAJciEJAkACQAJAAkACQAJAIANBf2oOBAABAgMFCyAFQQRqIgogBUgNBiAEQQFqIQQMAwsgBUECaiIKIAVIDQYgBEECaiEEDAILIARBBWoiCiAESA0GIAohBAwKCyAFQQFqIgogBUgNBiAEQQNqIQQLIAIhCAwJCyAEQQlqIgogBE4NBkGaAhACAAtB3wEQAgALQe4BEAIAC0H9ARACAAtBhgIQAgALQZUCEAIAC0EAIQNBASECIAUhCgwDCyAKIQQLIAIhCCAFIQoLQQNBACAHQQVGGyECCyABQQR2IQEgACAHQQFqIgdHDQALIAZBGnQhByACQRh0IQYgAEEVdCEIIANBEnQhACAJQQx0IQMgCkEHdCEFC0F/IQIgAQ0AIARBEGoiASAESA0BIAMgBXIgBnIgB3IgAXIgAHIgCHIhAgsgAg8LQcICEAIACw=='
+const wasmBase64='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'
 // SPDX-License-Identifier: Apache-2.0
 // Four-neighbour, uniform-cost navigation on an immutable X/Z occupancy grid.
 const MAX_CELLS=65536;
@@ -1255,14 +1514,19 @@ function createSimulation(bytes) {
 function createCampaign(bytes) {
   const core = instantiateGame(bytes)
   if (typeof core.partition_replay !== 'function') throw Error('Missing partition_replay')
-  return function replayCampaign(orders) {
+  return function replayCampaign(orders, cargo=null) {
     if (!Array.isArray(orders) || orders.length > 6) return {error:'count'}
     let book = 0
     for (const [index, id] of orders.entries()) {
       if (!Number.isInteger(id) || id < 0 || id > 15) return {error:'route'}
       book |= id << (4 * index)
     }
-    const word = core.partition_replay(orders.length,book)
+    if (cargo && (cargo.id !== 'babylon-0' || !Number.isInteger(cargo.grain) ||
+        !Number.isInteger(cargo.recruits) || cargo.grain < 0 || cargo.grain > 6 ||
+        cargo.recruits < 0 || cargo.recruits > 3)) return {error:'levy'}
+    const word = cargo
+      ? core.partition_march(orders.length,book,cargo.grain,cargo.recruits)
+      : core.partition_replay(orders.length,book)
     if (word < 0) {
       const error = ['count','route','road','silver','finished'][-word-1]
       if (!error) throw Error('Unknown campaign rejection')
@@ -1291,6 +1555,283 @@ function recoverCampaign(text, replay) {
   return data.orders
 }
 
+// A town has one visit, before order zero. An issue is a terminal event in
+// that visit. Every march is recomputed from the same opening balance.
+function createPolis(bytes) {
+  const {polis_step:step} = instantiateGame(bytes)
+  if (typeof step !== 'function') throw Error('Missing polis_step')
+
+  function apply(state, action) {
+    if (!Number.isInteger(action) || action < 0 || action > 49) return {error:'order'}
+    const old = state?.stock ?? -1
+    const layout = state?.plots ?? -1
+    const stock = step(old,layout,action,0)
+    if (stock < 0) {
+      return {error:['order','closed','occupied','timber','full','empty','clear','reserve','capacity'][-stock-1]}
+    }
+    const plots = step(old,layout,action,1)
+    const detail = step(old,layout,action,2)
+    if (plots < 0 || detail < 0) throw Error('Inconsistent town transition')
+    const cells = Array.from({length:6},(_,i)=>{
+      const cell = plots >>> (5*i)
+      return {kind:cell & 7,workers:cell >>> 3 & 3}
+    })
+    const issued = stock >>> 16 & 7
+    return {
+      stock, plots, cells, grain:stock & 31, timber:stock >>> 5 & 31,
+      recruits:stock >>> 10 & 3, tick:stock >>> 12 & 15,
+      capacity:detail & 31, idle:detail >>> 5,
+      cargo:issued ? {id:'babylon-0',grain:issued-1,recruits:stock >>> 19 & 3} : null
+    }
+  }
+  function town(actions) {
+    if (!Array.isArray(actions) || actions.length > 256) throw Error('Invalid town history')
+    let state = apply(null,0)
+    for (const command of actions) {
+      state = apply(state,command)
+      if (state.error) throw Error('Invalid settlement order')
+    }
+    if (!state.cargo && actions.length + 12 - state.tick + 1 > 256)
+      throw Error('Not enough space to finish the town')
+    return state
+  }
+  return {apply,town}
+}
+
+function expeditionCode(orders,actions) {
+  if (!actions.length) return campaignCode(orders)
+  return JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+}
+
+function restoreExpedition(text,replay,polis) {
+  if (typeof text !== 'string' || text.length > 1024) throw Error('Invalid save size')
+  const data = JSON.parse(text)
+  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,replay),actions:[]}
+  if (data?.scenario !== 'DIA-002' || data.version !== 2 || Object.keys(data).length !== 4 ||
+      !Array.isArray(data.orders) || !Array.isArray(data.actions) || !data.actions.length)
+    throw Error('Invalid expedition')
+  const {cargo} = polis.town(data.actions)
+  if ((data.orders.length && !cargo) || replay(data.orders,cargo).error)
+    throw Error('Invalid departure')
+  return {orders:data.orders,actions:data.actions}
+}
+// A clock emits integer orders. Only Blood decides what a harvest produces.
+function startPolis(polis, marches, refresh, openSave) {
+  const get = id => document.getElementById(id)
+  const lots = [...get('lots').children]
+  const labels = ['Open land','Farm','Timber yard','Granary','Drill yard']
+  const hints = ['', '+1 grain per farmer', '+1 timber per cutter', '+8 grain storage', '2 grain per recruit']
+  const plot = get('plot')
+  const shipment = get('shipment')
+  let actions = []
+  let state = polis.town(actions)
+  let selected = 2
+  let running = false
+  let speed = 1
+  let elapsed = 0
+  let last = 0
+  let chosenAmount = null
+  let frame
+  const locked = () => Boolean(state.cargo || marches())
+  const preview = action => polis.apply(state,action)
+  const build = type => 4*selected+type
+  const open = () => !locked() && state.tick < 12
+  const classes = ['','farm','yard','granary','drill']
+
+  function clock() {
+    get('cycle').value = state.tick === 12 || locked() ? 5000 : elapsed
+    get('work').textContent = running ? 'Pause' : state.tick || elapsed ? 'Resume' : 'Start work'
+    get('work').disabled = get('speed').disabled = !open()
+    get('speed').textContent = speed + '×'
+    get('cycle-label').textContent = 'Harvest ' + state.tick + ' / 12 · ' +
+      (locked() ? 'Closed' : state.tick === 12 ? 'Complete' : running ? 'Working' : 'Paused')
+    get('town-engine').textContent = 'Blood / WASM · ' + (locked() ? 'closed' : running ? 'working' : 'paused')
+    get('polis').classList.toggle('working',running)
+  }
+  function pause() {
+    running = false
+    cancelAnimationFrame(frame)
+    clock()
+    if (state.tick && open()) get('town-message').textContent = 'Work paused. You can still build, assign workers and dispatch.'
+  }
+  function work(now) {
+    if (!running) return
+    if (!open() || document.hidden || get('polis').hidden || document.querySelector('dialog[open]')) {
+      pause()
+      return
+    }
+    elapsed += Math.max(0,now-last)*speed
+    last = now
+    while (elapsed >= 5000 && open()) {
+      elapsed -= 5000
+      order(0)
+    }
+    if (!open()) pause()
+    get('cycle').value = state.tick === 12 ? 5000 : elapsed
+    if (running) frame = requestAnimationFrame(work)
+  }
+  function order(action) {
+    if (locked()) return
+    // Leave enough of the bounded tape for every remaining harvest and dispatch.
+    if (action > 0 && action < 43 && actions.length >= 256-(13-state.tick)) {
+      pause()
+      get('town-message').textContent = 'Order limit reached. Harvest, dispatch or undo an order.'
+      return
+    }
+    const next = preview(action)
+    if (next.error) return
+    state = next
+    actions.push(action)
+    if (state.cargo || state.tick === 12) pause()
+    refresh()
+  }
+  function load(history) {
+    const loaded = polis.town(history)
+    pause()
+    actions = history.slice()
+    state = loaded
+    elapsed = 0
+    chosenAmount = null
+    shipment.replaceChildren()
+    selected = Math.max(0,state.cells.findIndex(cell=>!cell.kind))
+  }
+  function select(index) {
+    selected = index
+    draw()
+  }
+  function shape(parent,tag,attrs) {
+    const item = document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for (const [key,value] of Object.entries(attrs)) item.setAttribute(key,value)
+    parent.append(item)
+    return item
+  }
+  lots.forEach((group,i)=>{
+    group.setAttribute('role','button')
+    group.setAttribute('tabindex','0')
+    group.addEventListener('click',()=>select(i))
+    group.addEventListener('keydown',event=>{
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        select(i)
+      }
+    })
+    shape(group,'use',{href:'#lotShape',class:'site'})
+    shape(group,'use',{class:'building'})
+    for (const x of [-68,48]) shape(group,'use',{href:'#citizen',x,y:12,class:'crew'})
+    shape(group,'rect',{x:-56,y:23,width:112,height:27,rx:12})
+    shape(group,'text',{x:0,y:42,'text-anchor':'middle'})
+    plot.add(new Option('',String(i)))
+  })
+  const plans = labels.slice(1).map((name,index)=>{
+    const button = document.createElement('button')
+    const title = document.createElement('strong')
+    const detail = document.createElement('span')
+    button.append(title,detail)
+    button.onclick = () => order(build(index+1))
+    title.textContent = name
+    get('plans').append(button)
+    return button
+  })
+
+  function draw() {
+    clock()
+    get('food').textContent = state.grain + ' / ' + state.capacity
+    get('wood').textContent = state.timber
+    get('idle').textContent = state.idle + ' / 4'
+    get('troops').textContent = state.recruits + ' / 3'
+    get('town-undo').disabled = get('town-reset').disabled = locked() || !actions.length
+    get('town-save').disabled = false
+    lots.forEach((group,i)=>{
+      const {kind,workers} = state.cells[i]
+      const label = (i+1) + ' · ' + labels[kind]
+      plot.options[i].textContent = 'Plot ' + label
+      group.setAttribute('aria-label',label + ', ' + workers + ' workers')
+      group.setAttribute('aria-pressed',String(i===selected))
+      group.setAttribute('class',classes[kind])
+      group.querySelector('.building').setAttribute('href','#lot'+kind)
+      group.querySelectorAll('.crew').forEach((person,j)=>person.style.display = j < workers ? '' : 'none')
+      group.querySelector('text').textContent = (i+1) + ' · ' + (kind === 3 ? '+8' : kind ? workers + ' / 2' : 'Build')
+    })
+    plot.disabled = false
+    plot.value = String(selected)
+    const {kind,workers} = state.cells[selected]
+    get('management').hidden = locked() || state.tick === 12
+    get('shipping').hidden = locked()
+    get('return-army').hidden = !locked()
+    get('plans').hidden = Boolean(kind)
+    get('workplace').hidden = !kind
+    get('product').textContent = hints[kind] + (kind===4 ? ' · up to three' : '')
+    get('assigned').textContent = kind === 3 ? 'No workers needed' : workers + ' / 2 workers'
+    get('plus').disabled = Boolean(preview(25+selected).error)
+    get('minus').disabled = Boolean(preview(31+selected).error)
+    get('demolish').disabled = Boolean(preview(37+selected).error)
+    get('demolish').textContent = workers ? 'Release workers to clear' : get('demolish').disabled
+      ? 'Grain still in storage' : 'Clear site · no refund'
+    plans.forEach((button,i)=>{
+      const next = preview(build(i+1))
+      button.disabled = Boolean(next.error)
+      button.lastChild.textContent = next.error === 'capacity' ? 'Storage full'
+        : next.error ? 'Need timber' : (state.timber-next.timber) + ' timber'
+    })
+    const forecast = preview(0)
+    const delta = n => n>0 ? '+'+n : String(n)
+    get('yield').textContent = forecast.error ? '' : 'Next harvest · ' +
+      delta(forecast.grain-state.grain) + ' grain · ' + delta(forecast.timber-state.timber) +
+      ' wood · ' + delta(forecast.recruits-state.recruits) + ' recruits'
+    const previous = chosenAmount
+    shipment.replaceChildren()
+    for (let amount=6;amount>=0;amount--) {
+      const next = preview(43+amount)
+      if (!next.error) shipment.add(new Option(amount + ' grain · leave ' + next.grain + ' in town',String(amount)))
+    }
+    if (previous && [...shipment.options].some(o=>o.value===previous)) shipment.value = previous
+    const ready = shipment.options.length > 0
+    if (!ready) shipment.add(new Option('Reserve six grain first',''))
+    shipment.disabled = get('issue').disabled = !ready
+    get('issue').textContent = ready ? 'Dispatch with ' + state.recruits + (state.recruits===1?' recruit':' recruits') : 'Awaiting surplus'
+    const cargo = state.cargo
+    get('town-heading').textContent = locked() ? 'The escort has left' : state.tick===12 ? 'Harvests complete' : 'Supply the escort'
+    get('town-intro').textContent = cargo
+      ? 'Issued ' + cargo.grain + ' grain and ' + cargo.recruits + ' recruits. Babylon kept ' + state.grain + ' grain. Each scout saves one grain on a separate opening march.'
+      : locked() ? 'The army left without a levy. Undo the marches to reopen the town.'
+      : 'Keep six grain for Babylon. Send up to six surplus grain and all recruits to the army.'
+    get('town-message').textContent = locked() ? 'The town ledger is sealed. Continue in The Partition.'
+      : state.tick === 12 ? ready ? 'Choose the levy and dispatch the escort.' : 'No surplus. Undo a harvest or reset the town.'
+      : kind && kind!==3 && !workers ? state.idle ? 'Assign a worker here to begin production.'
+        : 'All four workers are busy. Release one at another plot to staff this building.'
+      : !actions.length ? 'Choose an open plot and build, then start work. Each harvest takes five seconds.'
+      : running ? 'Households eat first. Pause at any time to reassign workers.'
+      : 'Work paused. You can still build, assign workers and dispatch.'
+  }
+
+  plot.onchange = () => select(Number(plot.value))
+  get('plus').onclick = () => order(25+selected)
+  get('minus').onclick = () => order(31+selected)
+  get('demolish').onclick = () => order(37+selected)
+  get('town-undo').onclick = () => { load(actions.slice(0,-1)); refresh() }
+  get('town-reset').onclick = () => { load([]); refresh() }
+  get('town-save').onclick = openSave
+  shipment.onchange = () => { chosenAmount = shipment.value }
+  get('issue').onclick = () => {
+    order(43+Number(shipment.value))
+    if (state.cargo) location.hash = 'partition'
+  }
+  get('speed').onclick = () => { speed = speed===1 ? 3 : 1; clock() }
+  get('work').onclick = () => {
+    if (running) return pause()
+    if (!open()) return
+    running = true
+    last = performance.now()
+    draw()
+    frame = requestAnimationFrame(work)
+  }
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause() })
+  window.addEventListener('hashchange',pause)
+  window.addEventListener('pagehide',pause)
+  get('history').addEventListener('click',pause)
+  return {state:()=>state, history:()=>actions.slice(), load, pause, draw}
+}
+
 const cities = [
   ['Babylon', 'The council meets here. Return with four seals before the sixth season ends.'],
   ['Susa', 'The treasury of Susiana offers silver. A rich escort can still run out of grain.'],
@@ -1302,12 +1843,15 @@ const cities = [
 const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322','Autumn 322']
 const slot = 'diadochi.partition.v1'
 
-function startCampaign(replay) {
+function startCampaign(march, polis) {
   const el = id => document.getElementById(id)
   let knownSave = null
   let replacement
 
   let orders = []
+  const town = startPolis(polis, () => orders.length, () => render(), () => el('save').click())
+  const replay = book => march(book,town.state().cargo)
+  const saveCode = () => expeditionCode(orders,town.history())
   const towns = [...el('towns').children]
   const roads = [...el('highways').children]
   const target = el('target')
@@ -1365,6 +1909,10 @@ function startCampaign(replay) {
   }
 
   function render(preferred) {
+    town.draw()
+    const settlement = town.state()
+    const cargo = settlement.cargo
+    const pending = !cargo && town.history().length > 0
     const state = replay(orders)
     const done = state.outcome !== 'marching'
     const index = done ? state.turn-1 : state.turn
@@ -1392,9 +1940,15 @@ function startCampaign(replay) {
     target.disabled = done
     trade.checked = Boolean(preferred & 8)
     trade.disabled = done || Boolean(replay([...orders,Number(target.value)+8]).error)
-    el('advance').disabled = done
+    el('advance').disabled = done || pending
+    el('supply').textContent = cargo
+      ? 'Babylon sent ' + cargo.grain + ' grain and ' + cargo.recruits + ' recruits. Town reserve ' + settlement.grain + '. Remaining scout discounts ' + Math.max(0,cargo.recruits-state.turn) + '.'
+      : pending ? 'Finish the Babylon dispatch or reset the town before marching.'
+      : state.turn ? 'The escort departed without a levy.' : 'Optional · Prepare supplies in Babylon before marching.'
+    el('supply-link').hidden = Boolean(state.turn && !cargo)
     if (done) el('advance').textContent = 'Campaign ended'
-    el('rewind').disabled = el('new').disabled = !state.turn
+    el('rewind').disabled = !state.turn
+    el('new').disabled = !state.turn && !cargo
     el('save').disabled = false
     const journal = el('journal')
     const route = document.createElement('strong')
@@ -1433,17 +1987,18 @@ function startCampaign(replay) {
     }
   }
   el('rewind').onclick = () => render(orders.pop())
-  el('new').onclick = () => { orders = []; render() }
+  el('new').onclick = () => { orders = []; town.load([]); render() }
   const archive = el('archive')
   el('save').onclick = () => {
+    town.pause()
     replacement = undefined
     el('write').textContent = 'Save in browser'
-    el('code').value = campaignCode(orders)
+    el('code').value = saveCode()
     el('message').textContent = ''
     archive.showModal()
   }
   el('write').onclick = async () => {
-    const code = campaignCode(orders)
+    const code = saveCode()
     const confirmed = replacement
     function write() {
       if (!archive.open) return
@@ -1473,7 +2028,9 @@ function startCampaign(replay) {
   function restore(browser) {
     try {
       const data = browser ? localStorage.getItem(slot) : el('code').value
-      orders = recoverCampaign(data,replay)
+      const saved = restoreExpedition(data,march,polis)
+      orders = saved.orders
+      town.load(saved.actions)
       if (browser) knownSave = data
     } catch {
       el('message').textContent = 'No valid campaign found. Current orders kept.'
@@ -1481,6 +2038,7 @@ function startCampaign(replay) {
     }
     render()
     archive.close()
+    location.hash = town.history().length && !town.state().cargo ? 'polis' : 'partition'
   }
   el('read').onclick = () => restore(true)
   el('restore').onclick = () => restore(false)
@@ -1489,13 +2047,21 @@ function startCampaign(replay) {
 
 const el = id => document.getElementById(id)
 function switchScenario() {
-  const nile = location.hash === '#nile'
-  for (const id of ['partition','campaign-footer','partition-notes']) el(id).hidden = nile
-  for (const id of ['nile','nile-footer','river-notes']) el(id).hidden = !nile
-  el('campaign-link').setAttribute('aria-current',nile ? 'false' : 'page')
-  el('nile-link').setAttribute('aria-current',nile ? 'page' : 'false')
-  document.querySelector('dialog').setAttribute('aria-labelledby',nile ? 'notes' : 'council')
-  document.title = 'DIADOCHI · ' + (nile ? 'The Nile Crossing' : 'The Partition')
+  const selected = location.hash === '#nile' ? 'nile' : location.hash === '#partition' ? 'partition' : 'polis'
+  for (const [id,link,footer,notes,label,name] of [
+    ['polis','polis-link','polis-footer','polis-notes','town-title','The Polis'],
+    ['partition','campaign-link','campaign-footer','partition-notes','council','The Partition'],
+    ['nile','nile-link','nile-footer','river-notes','notes','The Nile Crossing']
+  ]) {
+    const active = selected === id
+    for (const key of [id,footer,notes]) el(key).hidden = !active
+    el(link).setAttribute('aria-current',active ? 'page' : 'false')
+    if (active) {
+      document.querySelector('dialog').setAttribute('aria-labelledby',label)
+      document.title = 'DIADOCHI · ' + name
+    }
+  }
+  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',switchScenario)
 switchScenario()
@@ -1632,7 +2198,7 @@ function startGame(replay) {
 try {
   const bytes = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0))
   startGame(createSimulation(bytes))
-  startCampaign(createCampaign(bytes))
+  startCampaign(createCampaign(bytes),createPolis(bytes))
 } catch (error) {
   document.querySelectorAll('main button').forEach(button => {button.disabled = true})
   el('title').textContent = 'Orders unavailable'
@@ -1640,6 +2206,7 @@ try {
   el('objective').textContent = el('title').textContent
   el('mandate').textContent = el('dispatch').textContent
   el('order-form').hidden = true
+  el('town-message').textContent = el('dispatch').textContent
   console.error(error)
 }
 </script>

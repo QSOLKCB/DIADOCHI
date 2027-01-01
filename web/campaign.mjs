@@ -1,4 +1,5 @@
-import {campaignCode, recoverCampaign} from './simulation.mjs'
+import {startPolis} from './polis.mjs'
+import {expeditionCode, restoreExpedition} from './simulation.mjs'
 
 const cities = [
   ['Babylon', 'The council meets here. Return with four seals before the sixth season ends.'],
@@ -11,12 +12,15 @@ const cities = [
 const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322','Autumn 322']
 const slot = 'diadochi.partition.v1'
 
-export function startCampaign(replay) {
+export function startCampaign(march, polis) {
   const el = id => document.getElementById(id)
   let knownSave = null
   let replacement
 
   let orders = []
+  const town = startPolis(polis, () => orders.length, () => render(), () => el('save').click())
+  const replay = book => march(book,town.state().cargo)
+  const saveCode = () => expeditionCode(orders,town.history())
   const towns = [...el('towns').children]
   const roads = [...el('highways').children]
   const target = el('target')
@@ -74,6 +78,10 @@ export function startCampaign(replay) {
   }
 
   function render(preferred) {
+    town.draw()
+    const settlement = town.state()
+    const cargo = settlement.cargo
+    const pending = !cargo && town.history().length > 0
     const state = replay(orders)
     const done = state.outcome !== 'marching'
     const index = done ? state.turn-1 : state.turn
@@ -101,9 +109,15 @@ export function startCampaign(replay) {
     target.disabled = done
     trade.checked = Boolean(preferred & 8)
     trade.disabled = done || Boolean(replay([...orders,Number(target.value)+8]).error)
-    el('advance').disabled = done
+    el('advance').disabled = done || pending
+    el('supply').textContent = cargo
+      ? 'Babylon sent ' + cargo.grain + ' grain and ' + cargo.recruits + ' recruits. Town reserve ' + settlement.grain + '. Remaining scout discounts ' + Math.max(0,cargo.recruits-state.turn) + '.'
+      : pending ? 'Finish the Babylon dispatch or reset the town before marching.'
+      : state.turn ? 'The escort departed without a levy.' : 'Optional · Prepare supplies in Babylon before marching.'
+    el('supply-link').hidden = Boolean(state.turn && !cargo)
     if (done) el('advance').textContent = 'Campaign ended'
-    el('rewind').disabled = el('new').disabled = !state.turn
+    el('rewind').disabled = !state.turn
+    el('new').disabled = !state.turn && !cargo
     el('save').disabled = false
     const journal = el('journal')
     const route = document.createElement('strong')
@@ -142,17 +156,18 @@ export function startCampaign(replay) {
     }
   }
   el('rewind').onclick = () => render(orders.pop())
-  el('new').onclick = () => { orders = []; render() }
+  el('new').onclick = () => { orders = []; town.load([]); render() }
   const archive = el('archive')
   el('save').onclick = () => {
+    town.pause()
     replacement = undefined
     el('write').textContent = 'Save in browser'
-    el('code').value = campaignCode(orders)
+    el('code').value = saveCode()
     el('message').textContent = ''
     archive.showModal()
   }
   el('write').onclick = async () => {
-    const code = campaignCode(orders)
+    const code = saveCode()
     const confirmed = replacement
     function write() {
       if (!archive.open) return
@@ -182,7 +197,9 @@ export function startCampaign(replay) {
   function restore(browser) {
     try {
       const data = browser ? localStorage.getItem(slot) : el('code').value
-      orders = recoverCampaign(data,replay)
+      const saved = restoreExpedition(data,march,polis)
+      orders = saved.orders
+      town.load(saved.actions)
       if (browser) knownSave = data
     } catch {
       el('message').textContent = 'No valid campaign found. Current orders kept.'
@@ -190,6 +207,7 @@ export function startCampaign(replay) {
     }
     render()
     archive.close()
+    location.hash = town.history().length && !town.state().cargo ? 'polis' : 'partition'
   }
   el('read').onclick = () => restore(true)
   el('restore').onclick = () => restore(false)

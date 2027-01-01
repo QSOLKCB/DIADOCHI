@@ -53,7 +53,7 @@ def read(path):
 def bundle(data):
     # Only local named imports and named declarations occur in the bundled modules.
     parts = []
-    for name in ['navigation','field','routes','simulation','campaign','game']:
+    for name in ['navigation','field','routes','simulation','polis','campaign','game']:
         source = read('web/' + name + '.mjs')
         parts.append('\n'.join(line.removeprefix('export ') for line in source.splitlines()
                                if not line.startswith('import ')))
@@ -65,6 +65,7 @@ def bundle(data):
     for token, value in {
         'STYLE':read('web/style.css'), 'MAP':read('web/river.svg'),
         'SYMBOLS':read('web/cartography.svg'),
+        'TOWN':read('web/polis.svg'),
         'REGION':read('web/partition.svg'),
         'MODULE':base64.b64encode(data).decode('ascii'), 'SCRIPT':script,
         'CREDITS':html.escape('\n'.join(read(p) for p in ('NOTICE','LICENSE','docs/Blood-LICENSE'))),

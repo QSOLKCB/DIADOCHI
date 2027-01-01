@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" role="group" aria-labelledby="polis-map-title">
+<title id="polis-map-title">The six building plots of Babylon beside the Euphrates</title>
+<defs>
+  <linearGradient id="clay" x2="0.4" y2="1"><stop stop-color="#dab17c"/><stop offset="1" stop-color="#f1ce8f"/></linearGradient>
+  <pattern id="stubble" width="40" height="22" patternUnits="userSpaceOnUse">
+    <path d="M4 3l3 1M22 12l5-2M24 14l2-1M3 19h2" fill="none" stroke="#a87541" stroke-width="1.4" opacity=".38"/>
+  </pattern>
+  <path id="canal" d="M-20 32Q64 120 29 213T93 348L312 450Q418 484 509 456T810 428L870 467" fill="none"/>
+  <g id="house">
+    <path d="M-27 0L-5-12L36 3L7 19Z" fill="#825328" opacity=".55"/>
+    <path d="M-19-17L18-15V5L0 14L-19 5Z" fill="#97512d"/>
+    <path d="M-19-16L0-7V14L-19 5Z" fill="#da9048"/>
+    <path d="M-20-17L-2-26L20-16L0-6Z" fill="#ffe1a2"/>
+    <path d="M-13-16L-2-22L13-16L0-10Z" fill="#c78647"/>
+    <path d="M-12 8V-3L-6 0V11ZM6-4L11-6V0L6 2Z" fill="#64331f"/>
+  </g>
+  <g id="district">
+    <use href="#house" x="-22" y="-24"/><use href="#house" x="20" y="-24"/>
+    <use href="#house" x="-43" y="-8"/><use href="#house"/><use href="#house" x="42" y="-5"/>
+    <use href="#house" x="-18" y="14"/><use href="#house" x="22" y="15"/>
+  </g>
+  <g id="terrace">
+    <path d="M-78-10L79-10V8L1 47L-78 9Z" fill="#864326" stroke="#754926"/>
+    <path d="M-78-11L0 27V47L-78 9Z" fill="#ca7c37"/>
+    <path d="M-78-10L0-48L79-10L0 28Z" fill="#ffe0a3"/>
+    <path d="M-77-7L0 31L78-7" fill="none" stroke="#864326" stroke-width="3"/>
+    <path d="M-63 3l4 2m7 3l4 2m8 4l4 2m8 4l4 2m7 3l4 2M12 27l4-2m8-4l4-2m8-4l4-2m8-4l4-2m8-4l4-2" stroke="#502d1a" stroke-width="9"/>
+  </g>
+  <g id="gatehouse">
+    <path d="M-29-14V11L0 25L28 11V-14Z" fill="#78412c"/>
+    <path d="M-29-14L0 0V25L-29 11Z" fill="#307487"/>
+    <path d="M-29-14L0-28L28-14L0 0Z" fill="#f3c882"/>
+    <use href="#tower" x="-23" y="-9"/><use href="#tower" x="22" y="-9"/>
+    <path d="M-11 20V8Q-11-4-2 6V24Z" fill="#482d21"/>
+  </g>
+  <g id="ear" stroke="#fff2a1" stroke-width="1.6" fill="none"><path d="M0 4V-9M0-3L-4-7M0 0L4-5"/></g>
+  <g id="grainrow">
+    <path d="M-8 1l89-34" stroke="#ba842b" stroke-width="8"/>
+    <path d="M-6-2l85-34" stroke="#fed46b" stroke-width="6"/>
+    <use href="#ear"/><use href="#ear" x="12" y="-5"/><use href="#ear" x="24" y="-10"/>
+    <use href="#ear" x="36" y="-15"/><use href="#ear" x="48" y="-20"/><use href="#ear" x="60" y="-25"/><use href="#ear" x="72" y="-30"/>
+  </g>
+  <g id="lot1">
+    <path d="M-109 0L-10-43L97 3L-2 47Z" fill="#768142" stroke="#475c38" stroke-width="3"/>
+    <use href="#grainrow" x="-88" y="0"/><use href="#grainrow" x="-71" y="8"/>
+    <use href="#grainrow" x="-54" y="16"/><use href="#grainrow" x="-37" y="24"/>
+    <use href="#grainrow" x="-20" y="32"/><use href="#grainrow" x="-3" y="40"/>
+    <use href="#house" x="54" y="-10"/><use href="#palm" transform="translate(84 -16) scale(1.35)"/>
+  </g>
+  <g id="logs">
+    <path d="M-19 1L18-15M-10 6L27-10M-15-5L22-21" stroke="#78452a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-19 1L-18 1M-10 6L-9 6M-15-5L-14-5" stroke="#ffd38a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g id="lot2">
+    <use href="#grove" transform="translate(26 -20) scale(1.9)"/>
+    <use href="#house" transform="translate(-38 -5) scale(1.6)"/>
+    <use href="#logs" x="6" y="23"/><use href="#logs" x="56" y="5"/>
+    <path d="M-24 17L-22 35H-11L-9 16Z" fill="#804822"/><ellipse cx="-16" cy="17" rx="9" ry="4" fill="#ffe099"/>
+    <path d="M-16 16l12-23" stroke="#62331d" stroke-width="4"/><path d="M-14-4l17 7L-2 9L-16 4Z" fill="#496366"/>
+  </g>
+  <g id="silo">
+    <path d="M-22-30H22V4Q0 19-22 4Z" fill="#b57233" stroke="#764123" stroke-width="2"/>
+    <path d="M-20-28H5V9Q-14 10-20 3Z" fill="#efb960"/>
+    <path d="M-25-27Q0-69 25-27Q0-13-25-27Z" fill="#fae29a" stroke="#9f5a26" stroke-width="2"/>
+    <path d="M-8 9V-4Q-4-12 1-4V10" fill="#673b24"/>
+    <path d="M-22-13Q0-2 22-13" stroke="#784224" stroke-width="3" fill="none"/>
+  </g>
+  <g id="lot3"><use href="#silo" y="-15"/><use href="#silo" x="-37" y="7"/><use href="#silo" x="26" y="14"/><use href="#ear" x="-3" y="24"/></g>
+  <g id="lot4">
+    <use href="#tent" x="5" y="-17"/><use href="#tent" x="49" y="4"/><use href="#tent" x="-44" y="4"/>
+    <path d="M-28 22L-15-14M-15 25L-2-11M-2 27L11-9M35-18V-58" stroke="#55331f" stroke-width="3"/>
+    <path d="M35-58L67-50L35-42Z" fill="#962e21"/>
+    <circle cx="5" cy="14" r="14" fill="#943621" stroke="#ffdf8d" stroke-width="4"/><circle cx="5" cy="14" r="5" fill="#ffdf8d"/>
+  </g>
+  <g id="citizen">
+    <ellipse cx="3" cy="1" rx="9" ry="3" fill="#663810" opacity=".48"/>
+    <path d="M-3-9L-4 0M3-9L5-1" stroke="#442d22" stroke-width="3"/>
+    <path d="M-6-14L-2-19L4-19L7-6H-7Z" fill="#f8eed3" stroke="#743c1a"/>
+    <path d="M-6-14L3-10L11-16" stroke="#a64f2a" stroke-width="3" fill="none"/>
+    <path d="M9-25L12-3" stroke="#552f15" stroke-width="2"/>
+    <circle cy="-23" r="4.5" fill="#b36233" stroke="#61301e"/>
+    <path d="M-9-24L-3-30H3L9-24Z" fill="#ffce66" stroke="#61301e"/>
+  </g>
+  <g id="lot0" stroke="#725333" stroke-width="4" stroke-linecap="round"><path d="M-12-5H12M0-17V7"/></g>
+  <path id="lotShape" d="M-136 0L0-61L136 0L0 61Z"/>
+</defs>
+<rect width="820" height="480" fill="url(#clay)"/>
+<rect width="820" height="480" fill="url(#stubble)"/>
+<use href="#canal" stroke="#8a9f58" stroke-width="120"/>
+<use href="#canal" stroke="url(#plots)" stroke-width="105"/>
+<use href="#canal" stroke="#efd398" stroke-width="75"/>
+<use href="#canal" stroke="#355f62" stroke-width="68"/>
+<use href="#canal" stroke="url(#water)" stroke-width="62"/>
+<use href="#canal" stroke="url(#foam)" stroke-width="60"/>
+<use href="#sail" x="40" y="154"/><use href="#sail" x="150" y="375"/><use href="#sail" x="605" y="423"/>
+<use href="#grove" x="259" y="391"/><use href="#grove" x="58" y="301"/><use href="#grove" x="384" y="416"/>
+<use href="#grove" x="734" y="372"/><use href="#grove" x="757" y="389"/>
+<path d="M233 10L820 280M82 179L608 425M125 350L718 72M700 369L288 168" fill="none" stroke="#ad713b" stroke-width="16" opacity=".4"/>
+<path d="M233 10L820 280M82 179L608 425M125 350L718 72M700 369L288 168" fill="none" stroke="#f7d99c" stroke-width="11"/>
+<g transform="translate(155 80) scale(.86)">
+  <use href="#terrace"/><use href="#terrace" transform="translate(0 -23) scale(.75)"/>
+  <use href="#terrace" transform="translate(0 -43) scale(.49)"/>
+  <use href="#house" y="-62"/>
+  <path d="M-12-25L-56 34L-39 42L0-19" fill="#f6c985" stroke="#7b4727" stroke-width="2"/>
+</g>
+<use href="#grove" x="101" y="126"/><use href="#grove" x="238" y="57"/>
+<use href="#district" x="378" y="19"/><use href="#district" x="496" y="57"/>
+<use href="#district" x="604" y="102"/><use href="#district" x="699" y="141"/>
+<use href="#district" x="778" y="193"/><use href="#district" x="785" y="97"/>
+<use href="#grove" x="592" y="45"/><use href="#grove" x="720" y="91"/>
+<path d="M470 -12L840 162" stroke="#834724" stroke-width="24"/>
+<path d="M470 -19L840 155" stroke="#edb265" stroke-width="13"/>
+<path d="M470 -22L840 152" stroke="#ac612c" stroke-width="7" stroke-dasharray="9 6"/>
+<use href="#gatehouse" x="566" y="32"/><use href="#gatehouse" x="683" y="86"/><use href="#gatehouse" x="790" y="137"/>
+<path d="M481 482L707 389L822 400V482Z" fill="url(#plots)" opacity=".33"/>
+<use href="#district" x="740" y="463"/><use href="#grove" x="635" y="460"/>
+<use href="#grove" x="85" y="264"/><use href="#palm" x="94" y="239"/>
+<use href="#grove" x="678" y="343"/><use href="#grove" x="780" y="294"/>
+<use href="#tent" x="596" y="386"/><use href="#tent" x="636" y="374"/>
+<text transform="translate(207 424) rotate(24)" text-anchor="middle" fill="#ffedc8" font-size="17" letter-spacing="3" font-family="Georgia,serif" font-style="italic">Euphrates</text>
+<rect width="820" height="480" filter="url(#paper)" opacity=".12" pointer-events="none"/>
+<g id="lots">
+  <g transform="translate(327 121)"/><g transform="translate(483 194)"/><g transform="translate(639 267)"/>
+  <g transform="translate(175 193)"/><g transform="translate(331 266)"/><g transform="translate(487 339)"/>
+</g>
+<g fill="none" stroke="#724926" pointer-events="none"><rect x="6" y="6" width="808" height="468" stroke-width="2"/><rect x="11" y="11" width="798" height="458"/></g>
+</svg>

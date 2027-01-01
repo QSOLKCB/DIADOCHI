@@ -36,14 +36,19 @@ export function createSimulation(bytes) {
 export function createCampaign(bytes) {
   const core = instantiateGame(bytes)
   if (typeof core.partition_replay !== 'function') throw Error('Missing partition_replay')
-  return function replayCampaign(orders) {
+  return function replayCampaign(orders, cargo=null) {
     if (!Array.isArray(orders) || orders.length > 6) return {error:'count'}
     let book = 0
     for (const [index, id] of orders.entries()) {
       if (!Number.isInteger(id) || id < 0 || id > 15) return {error:'route'}
       book |= id << (4 * index)
     }
-    const word = core.partition_replay(orders.length,book)
+    if (cargo && (cargo.id !== 'babylon-0' || !Number.isInteger(cargo.grain) ||
+        !Number.isInteger(cargo.recruits) || cargo.grain < 0 || cargo.grain > 6 ||
+        cargo.recruits < 0 || cargo.recruits > 3)) return {error:'levy'}
+    const word = cargo
+      ? core.partition_march(orders.length,book,cargo.grain,cargo.recruits)
+      : core.partition_replay(orders.length,book)
     if (word < 0) {
       const error = ['count','route','road','silver','finished'][-word-1]
       if (!error) throw Error('Unknown campaign rejection')
@@ -70,4 +75,65 @@ export function recoverCampaign(text, replay) {
       Object.keys(data).length !== 3 || replay(data.orders).error)
     throw Error('Invalid campaign')
   return data.orders
+}
+
+// A town has one visit, before order zero. An issue is a terminal event in
+// that visit. Every march is recomputed from the same opening balance.
+export function createPolis(bytes) {
+  const {polis_step:step} = instantiateGame(bytes)
+  if (typeof step !== 'function') throw Error('Missing polis_step')
+
+  function apply(state, action) {
+    if (!Number.isInteger(action) || action < 0 || action > 49) return {error:'order'}
+    const old = state?.stock ?? -1
+    const layout = state?.plots ?? -1
+    const stock = step(old,layout,action,0)
+    if (stock < 0) {
+      return {error:['order','closed','occupied','timber','full','empty','clear','reserve','capacity'][-stock-1]}
+    }
+    const plots = step(old,layout,action,1)
+    const detail = step(old,layout,action,2)
+    if (plots < 0 || detail < 0) throw Error('Inconsistent town transition')
+    const cells = Array.from({length:6},(_,i)=>{
+      const cell = plots >>> (5*i)
+      return {kind:cell & 7,workers:cell >>> 3 & 3}
+    })
+    const issued = stock >>> 16 & 7
+    return {
+      stock, plots, cells, grain:stock & 31, timber:stock >>> 5 & 31,
+      recruits:stock >>> 10 & 3, tick:stock >>> 12 & 15,
+      capacity:detail & 31, idle:detail >>> 5,
+      cargo:issued ? {id:'babylon-0',grain:issued-1,recruits:stock >>> 19 & 3} : null
+    }
+  }
+  function town(actions) {
+    if (!Array.isArray(actions) || actions.length > 256) throw Error('Invalid town history')
+    let state = apply(null,0)
+    for (const command of actions) {
+      state = apply(state,command)
+      if (state.error) throw Error('Invalid settlement order')
+    }
+    if (!state.cargo && actions.length + 12 - state.tick + 1 > 256)
+      throw Error('Not enough space to finish the town')
+    return state
+  }
+  return {apply,town}
+}
+
+export function expeditionCode(orders,actions) {
+  if (!actions.length) return campaignCode(orders)
+  return JSON.stringify({scenario:'DIA-002',version:2,orders,actions})
+}
+
+export function restoreExpedition(text,replay,polis) {
+  if (typeof text !== 'string' || text.length > 1024) throw Error('Invalid save size')
+  const data = JSON.parse(text)
+  if (data?.scenario === 'DIA-001') return {orders:recoverCampaign(text,replay),actions:[]}
+  if (data?.scenario !== 'DIA-002' || data.version !== 2 || Object.keys(data).length !== 4 ||
+      !Array.isArray(data.orders) || !Array.isArray(data.actions) || !data.actions.length)
+    throw Error('Invalid expedition')
+  const {cargo} = polis.town(data.actions)
+  if ((data.orders.length && !cargo) || replay(data.orders,cargo).error)
+    throw Error('Invalid departure')
+  return {orders:data.orders,actions:data.actions}
 }
