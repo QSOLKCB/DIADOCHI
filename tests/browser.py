@@ -7,8 +7,9 @@ url = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
 with sync_playwright() as p:
     browser = launch(p)
     for width in (1360, 390, 320):
-        page = browser.new_page(offline=True, viewport={'width':width, 'height':830},
+        context = browser.new_context(offline=True, viewport={'width':width, 'height':830},
                                 reduced_motion='reduce' if width < 600 else 'no-preference')
+        page = context.new_page()
         errors, requests = [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('request', lambda request: requests.append(request.url))
@@ -52,6 +53,13 @@ with sync_playwright() as p:
         loc('#write').click()
         expect(loc('#message')).to_have_text('Saved in this browser.')
         page.keyboard.press('Escape')
+        if width == 1360:
+            other = page.context.new_page()
+            other.goto(url)
+            other.locator('#save').click()
+            other.locator('#read').click()
+            expect(other.locator('#stock')).to_have_text('6')
+            other.locator('#rewind').click()
         advance(3)
         campaign('The army goes hungry',0,10)
         loc('#rewind').click()
@@ -64,6 +72,17 @@ with sync_playwright() as p:
         campaign(opening,6,10)
         advance(3,True)
         campaign(opening,8,8)
+        if width == 1360:
+            loc('#save').click()
+            loc('#write').click()
+            expect(loc('#message')).to_have_text('Saved in this browser.')
+            page.keyboard.press('Escape')
+            other.locator('#save').click()
+            other.locator('#write').click()
+            expect(other.locator('#write')).to_have_text('Replace existing save')
+            other.locator('#read').click()
+            expect(other.locator('#seals')).to_have_text('3 / 4')
+            other.close()
         advance(4)
         advance(0)
         campaign('The council agrees',1,11)
@@ -123,7 +142,7 @@ with sync_playwright() as p:
         assert requests == [url,url], requests
         assert not errors, errors
         print(width, 'px · both scenarios, saves, endings, undo, notes, no network')
-        page.close()
+        context.close()
     page = browser.new_page(offline=True)
     # A future scenario name may contain markup-like text. Keep it literal.
     label = '<i>North</i> & ferry'

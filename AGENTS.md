@@ -11,7 +11,7 @@ DIADOCHI owns the playable game, scenarios, historical interpretation, build and
 ## Change the source
 
 - Edit `blood/*.blood` for authoritative rules. Keep the browser ABI explicit and bounded. The JavaScript reference in tests is an independent oracle. Never silently replace a failed module with it.
-- Edit `web/page.html`, `web/style.css`, `web/river.svg` and `web/*.mjs` for presentation and integration. The bundler supports single-line named imports and named exports with unique top-level names. Preserve dependency order in `tools/build.py`.
+- Edit `web/page.html`, `web/style.css`, `web/river.svg`, `web/partition.svg`, `web/cartography.svg` and `web/*.mjs` for presentation and integration. The bundler supports single-line named imports and named exports with unique top-level names. Preserve dependency order in `tools/build.py`. The supported launch file is the generated `index.html`. The page template and source modules require the embedded WASM and map assets.
 - Regenerate `index.html` with `uv run --offline --no-project python -B tools/build.py`. For Blood changes use `--compile` and include `web/nile.wasm` and `web/build.json` in the same change. Review the resulting hashes.
 - Keep ordered inputs sufficient to reproduce state. Frame timing, sound and animation must never decide the outcome. Support reduced motion, keyboard play and narrow screens.
 - Mark invented mechanics, disputed claims and historical evidence separately. Give book and section or a stable reference. Let choices teach consequences. Keep extended reading optional.

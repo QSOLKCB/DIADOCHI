@@ -3,11 +3,15 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
 
-from bounded import FLAGS, run_blood
+if __package__:
+    from .bounded import FLAGS, run_blood
+else:
+    from bounded import FLAGS, run_blood
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / 'web'
@@ -79,23 +83,69 @@ def receipt(data, snapshot):
     return (json.dumps(dict(blood=VERSION,flags=FLAGS,sha256=hashes),indent=2)+'\n').encode()
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--compile', action='store_true', help='Rebuild with Blood 0.0.30')
-    parser.add_argument('--check', action='store_true', help='Compare without writing')
-    args = parser.parse_args()
+def publish(outputs, validate):
+    # Keep the previous generation until the last source check succeeds.
+    with tempfile.TemporaryDirectory(dir=ROOT) as stage:
+        directory = Path(stage)
+        backups = {}
+        for path, payload in outputs.items():
+            (directory / path.name).write_bytes(payload)
+            if path.exists():
+                backups[path] = directory / (path.name + '.old')
+                backups[path].write_bytes(path.read_bytes())
+        changed = []
+        try:
+            validate()
+            for path in outputs:
+                changed.append(path)
+                (directory / path.name).replace(path)
+            validate()
+        except BaseException:
+            for path in reversed(changed):
+                if path in backups:
+                    backups[path].replace(path)
+                else:
+                    path.unlink(missing_ok=True)
+            raise
+
+
+def build(args):
     snapshot = sources()
     data = compile_module(snapshot) if args.compile else BINARY.read_bytes()
     record = WEB / 'build.json'
     if not args.compile and receipt(data, snapshot) != record.read_bytes():
         raise SystemExit('Blood sources or module changed. Run with --compile.')
     outputs = {BINARY:data, record:receipt(data, snapshot), OUTPUT:bundle(data)}
-    if snapshot != sources():
-        raise SystemExit('Blood sources changed during the build. Retry.')
-    for path, payload in outputs.items():
-        if args.check:
+
+    def validate():
+        if snapshot != sources() or outputs[OUTPUT] != bundle(data):
+            raise SystemExit('Sources changed during the build. Retry.')
+        if not args.compile and (data != BINARY.read_bytes() or outputs[record] != record.read_bytes()):
+            raise SystemExit('Module or receipt changed during the build. Retry.')
+
+    if args.check:
+        for path, payload in outputs.items():
             if path.read_bytes() != payload:
                 raise SystemExit('Out of date: ' + path.name)
-        elif path == OUTPUT or args.compile:
-            path.write_bytes(payload)
+        validate()
+    else:
+        publish(outputs if args.compile else {OUTPUT:outputs[OUTPUT]}, validate)
+    for path, payload in outputs.items():
         print(hashlib.sha256(payload).hexdigest(), path.name)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--compile', action='store_true', help='Rebuild with Blood 0.0.30')
+    parser.add_argument('--check', action='store_true', help='Compare without writing')
+    args = parser.parse_args()
+    if os.name == 'posix':
+        import fcntl
+        descriptor = os.open(ROOT, os.O_RDONLY)
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_SH if args.check else fcntl.LOCK_EX)
+            build(args)
+        finally:
+            os.close(descriptor)
+    else:
+        build(args)

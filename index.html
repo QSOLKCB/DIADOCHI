@@ -1303,6 +1303,10 @@ const seasons = ['Summer 323','Autumn 323','Winter 323','Spring 322','Summer 322
 const slot = 'diadochi.partition.v1'
 
 function startCampaign(replay) {
+  const el = id => document.getElementById(id)
+  let knownSave = null
+  let replacement
+
   let orders = []
   const towns = [...el('towns').children]
   const roads = [...el('highways').children]
@@ -1432,22 +1436,45 @@ function startCampaign(replay) {
   el('new').onclick = () => { orders = []; render() }
   const archive = el('archive')
   el('save').onclick = () => {
+    replacement = undefined
+    el('write').textContent = 'Save in browser'
     el('code').value = campaignCode(orders)
     el('message').textContent = ''
     archive.showModal()
   }
-  el('write').onclick = () => {
-    try {
-      localStorage.setItem(slot,campaignCode(orders))
+  el('write').onclick = async () => {
+    const code = campaignCode(orders)
+    const confirmed = replacement
+    function write() {
+      if (!archive.open) return
+      const current = localStorage.getItem(slot)
+      if (current !== null && current !== knownSave && current !== code && current !== confirmed) {
+        replacement = current
+        el('message').textContent = 'A different campaign is saved. Load it or explicitly replace it.'
+        el('write').textContent = 'Replace existing save'
+        return
+      }
+      localStorage.setItem(slot,code)
+      knownSave = code
+      replacement = undefined
+      el('write').textContent = 'Save in browser'
       el('message').textContent = 'Saved in this browser.'
+    }
+    el('write').disabled = true
+    try {
+      if (navigator.locks) await navigator.locks.request(slot,write)
+      else write()
     } catch {
       el('message').textContent = 'Storage unavailable. Copy the campaign code instead.'
+    } finally {
+      el('write').disabled = false
     }
   }
   function restore(browser) {
     try {
       const data = browser ? localStorage.getItem(slot) : el('code').value
       orders = recoverCampaign(data,replay)
+      if (browser) knownSave = data
     } catch {
       el('message').textContent = 'No valid campaign found. Current orders kept.'
       return

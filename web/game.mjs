@@ -1,3 +1,4 @@
+import {startCampaign} from './campaign.mjs'
 import {createSimulation, createCampaign} from './simulation.mjs'
 import {chart} from './routes.mjs'
 
