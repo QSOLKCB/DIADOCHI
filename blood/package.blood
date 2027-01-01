@@ -1,0 +1,4 @@
+Package {
+    name: "nile"
+    ffi: Ffi { symbols: ["nile_replay"] }
+}

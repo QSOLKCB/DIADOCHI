@@ -1,0 +1,71 @@
+// DIA-000. Replay the whole order book on preview, commit and undo.
+// Routes 0, 1, 2 are the ferry, pontoon and ford. Distances are the
+// lengths of the three corridors checked independently by the host.
+@export("nile_replay")
+pub fn nile_replay(count: i32, first: i32, second: i32, third: i32) -> i32 {
+    if count < 0 || count > 3 {
+        return -1
+    }
+    let grain: i32 = 56
+    let silver: i32 = 6
+    let paid: i32 = 0
+    let turn: i32 = 0
+    while turn < count {
+        let route: i32 = first
+        if turn == 1 {
+            route = second
+        }
+        if turn == 2 {
+            route = third
+        }
+        if route < 0 || route > 2 {
+            return -2
+        }
+        if (turn == 1 && route == 2) || (turn == 2 && route == 1) {
+            return -3
+        }
+        let fee: i32 = 0
+        let steps: i32 = 20
+        if route == 0 {
+            steps = 22
+            fee = 2
+        }
+        if route == 1 {
+            steps = 14
+            fee = 5
+        }
+        let bit: i32 = 1 << route
+        if (paid & bit) == 0 {
+            if silver < fee {
+                return -4
+            }
+            silver -= fee
+            paid = paid | bit
+        }
+        grain -= steps
+        turn += 1
+    }
+    let outcome: i32 = 0
+    if grain < 0 {
+        outcome = 2
+    } else if turn == 3 {
+        outcome = 1
+    }
+    // A biased balance keeps a shortfall distinct from an invalid order.
+    return (grain + 16) | (silver << 7) | (paid << 10) | (turn << 13) | (outcome << 15)
+}
+
+test "pay once and keep the fort supplied" {
+    let result = nile_replay(3, 1, 1, 2)
+    assert((result & 127) == 24)
+    assert(((result >> 7) & 7) == 1)
+    assert((result >> 15) == 1)
+}
+
+test "loss and rejected orders differ" {
+    assert((nile_replay(3, 0, 0, 2) >> 15) == 2)
+    assert(nile_replay(2, 0, 1, 0) == -4)
+    assert(nile_replay(2, 1, 2, 0) == -3)
+    assert(nile_replay(1, -1, 0, 0) == -2)
+    assert(nile_replay(4, 0, 0, 0) == -1)
+}

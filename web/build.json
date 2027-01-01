@@ -1,0 +1,21 @@
+{
+  "blood": "0.0.30",
+  "flags": [
+    "build",
+    "--offline",
+    "--release",
+    "--opt",
+    "3",
+    "--lto",
+    "full",
+    "--target",
+    "wasm32-unknown",
+    "--emit",
+    "cdylib"
+  ],
+  "sha256": {
+    "blood/main.blood": "13ccc4e238afc4d1bb2850b5e67b485af66fa83902c926b084f3e1bcfa11b1d4",
+    "blood/package.blood": "911403c29b150156cb043efb553537d1351814c65de2480320893368748daa4c",
+    "web/nile.wasm": "c770eb99dec07cf5b3bca506411f5c0b9f6fb0d58ce7b883fe250deb79abc757"
+  }
+}

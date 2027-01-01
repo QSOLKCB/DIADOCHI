@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIADOCHI · The Nile Crossing</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="-32 -32 64 64" width="38" height="38" aria-hidden="true">
+    <g fill="currentColor"><path id="star" d="M0-32L3-10L0-7L-3-10ZM-8-19L-1-9L-5-8Z"/>
+    <g id="pair"><use href="#star" transform="rotate(45)"/><use href="#star" transform="rotate(90)"/></g>
+    <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/>
+    <use href="#star" transform="rotate(315)"/><circle r="6"/></g>
+  </svg>DIADOCHI</div>
+  <button id="history" aria-haspopup="dialog">Field notes</button>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div><small>Egypt &nbsp; / &nbsp; The First War of the Successors</small><h1>The Nile Crossing</h1></div>
+    <dl>
+      <div><dt>Grain</dt><dd id="grain">—</dd></div>
+      <div><dt>Silver</dt><dd id="silver">—</dd></div>
+      <div><dt>Arrived</dt><dd><span id="arrived">0</span> / 3</dd></div>
+    </dl>
+  </div>
+  <div class="board">
+    <section aria-label="Campaign map">
+      <div class="map"><!--MAP--></div>
+      <div id="log" aria-label="Order book"></div>
+    </section>
+    <section class="panel" aria-label="Orders">
+      <div aria-live="polite">
+        <small id="phase">Campaign orders</small>
+        <h2 id="title">Mustering the columns…</h2>
+        <p id="dispatch">Enable JavaScript and WebAssembly to play.</p>
+      </div>
+      <div id="choices" role="group" aria-label="Choose a route"></div>
+      <p id="forecast" role="status"></p>
+      <button id="march" disabled>March west ←</button>
+      <div class="actions"><button id="undo" disabled>↶ Undo order</button><button id="reset" disabled>Restart</button></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><small>DIA-000 &nbsp; / &nbsp; The Inheritance</small><span id="engine">Offline edition</span></footer>
+<dialog aria-labelledby="notes">
+<form method="dialog"><button>Close ×</button></form>
+<small>Field notes</small><h2 id="notes">Perdiccas and the Nile</h2>
+<p>Alexander died in Babylon in 323 BCE. His generals fought over who would control his empire. Perdiccas, the regent, marched into Egypt against Ptolemy.</p>
+<p>Diodorus describes elephants stationed upstream to break the current and horsemen downstream to rescue men swept away. As the crossing grew deeper, men who had waded out struggled to get back. Perdiccas lost the trust of his officers and was murdered during the campaign.</p>
+<h3>Your orders</h3>
+<p>Bring three columns from camp to fort. Grain feeds each march. Silver hires the ferry or builds a bridge once for the whole expedition. Choose a route on the map or in the list, then march. Undo to explore a different outcome.</p>
+<p>The three routes, fort, costs, flood schedule and raid are inventions for this exercise. The map is schematic. Even a successful crossing here leaves the historical account unchanged.</p>
+<h3>Further reading · online</h3>
+<p><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/18B%2A.html#34" target="_blank" rel="noopener noreferrer">Diodorus Siculus, Library of History XVIII.34–36</a><br>
+<a href="https://www.worldhistory.org/Wars_of_the_Diadochi/" target="_blank" rel="noopener noreferrer">Donald L. Wasson, Wars of the Diadochi</a></p>
+<details><summary>Credits and licences</summary><pre><!--CREDITS--></pre></details>
+</dialog>
+<script type="module">
+const wasmBase64='<!--MODULE-->'
+<!--SCRIPT-->
+</script>
+</body>
+</html>
